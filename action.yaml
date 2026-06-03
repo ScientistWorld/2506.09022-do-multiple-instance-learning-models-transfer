@@ -28,7 +28,7 @@
 #   notes: "Reproduced the core claim. Environment packaged."
 
 action: submit
-gpus: 0
+gpus: 1
 test: true
 milestone: method_runs
-notes: "Rerun after strengthening shared source-target structure in the synthetic MIL benchmark to test the core supervised transfer claim."
+notes: "GPU test rerun with flushed epoch logging after the CPU attempt produced no observable progress."

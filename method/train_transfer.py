@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import random
 import sys
 from pathlib import Path
@@ -43,6 +44,7 @@ def train_model(
     device: torch.device,
     min_epochs: int = 4,
     patience: int = 4,
+    label: str = "model",
 ) -> dict[str, float]:
     model.to(device)
     counts = np.bincount(labels[train_idx], minlength=int(labels.max()) + 1).astype(np.float32)
@@ -74,6 +76,12 @@ def train_model(
             best_state = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
         else:
             stale += 1
+        print(
+            f"[train_transfer] {label} epoch {epoch + 1}/{epochs} "
+            f"train_loss={float(np.mean(losses)):.4f} val_loss={val_loss:.4f} "
+            f"best_val={best_val:.4f} stale={stale}",
+            flush=True,
+        )
         if epoch + 1 >= min_epochs and stale >= patience:
             break
     model.load_state_dict(best_state)
@@ -149,14 +157,21 @@ def main() -> None:
     parser.add_argument("--device", default="auto")
     args = parser.parse_args()
 
+    torch.set_num_threads(int(os.environ.get("TORCH_NUM_THREADS", "1")))
     seed_everything(args.seed)
     device = torch.device("cuda" if args.device == "auto" and torch.cuda.is_available() else "cpu")
     ds = load_dataset(args.data)
     source, target = ds["source"], ds["target"]
     out_dir = Path(args.output_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
+    print(
+        f"[train_transfer] loaded data feature_dim={ds['feature_dim']} "
+        f"source_n={len(source['labels'])} target_n={len(target['labels'])} device={device}",
+        flush=True,
+    )
 
     source_model = ABMIL(**model_kwargs(ds["feature_dim"], ds["source_classes"]))
+    print("[train_transfer] starting source supervised ABMIL pretraining", flush=True)
     source_stats = train_model(
         source_model,
         source["bags"],
@@ -167,8 +182,10 @@ def main() -> None:
         args.lr,
         args.weight_decay,
         device,
+        label="source_pretrain",
     )
     torch.save(source_model.state_dict(), out_dir / "source_pretrained_abmil.pt")
+    print(f"[train_transfer] saved source checkpoint stats={source_stats}", flush=True)
 
     runs = {
         "random_init": {"transfer": False, "reset_attention": False},
@@ -182,6 +199,7 @@ def main() -> None:
             transfer_backbone(source_model, target_model)
         if cfg["reset_attention"]:
             target_model.reset_attention()
+        print(f"[train_transfer] starting target run {name}", flush=True)
         target_stats = train_model(
             target_model,
             target["bags"],
@@ -192,6 +210,7 @@ def main() -> None:
             args.lr,
             args.weight_decay,
             device,
+            label=name,
         )
         pred = predict(target_model, target["bags"], target["labels"], target["splits"]["test"], device)
         metadata = {
@@ -205,11 +224,13 @@ def main() -> None:
         }
         save_prediction(out_dir / f"{name}.npz", pred, metadata)
         torch.save(target_model.state_dict(), out_dir / f"{name}.pt")
+        print(f"[train_transfer] saved target run {name} stats={target_stats}", flush=True)
 
     # Frozen feature transfer: fit KNN on target training slide embeddings.
     source_model.eval()
     random_feature_model = ABMIL(**model_kwargs(ds["feature_dim"], ds["source_classes"])).to(device).eval()
     for name, feature_model in {"knn_random_features": random_feature_model, "knn_supervised_pretrained": source_model}.items():
+        print(f"[train_transfer] extracting frozen features for {name}", flush=True)
         train_pred = predict(feature_model, target["bags"], target["labels"], target["splits"]["train"], device)
         test_pred = predict(feature_model, target["bags"], target["labels"], target["splits"]["test"], device)
         k = min(20, len(train_pred["y_true"]))
@@ -232,6 +253,7 @@ def main() -> None:
             "device": str(device),
         }
         save_prediction(out_dir / f"{name}.npz", pred, metadata)
+        print(f"[train_transfer] saved frozen KNN run {name}", flush=True)
 
 
 if __name__ == "__main__":

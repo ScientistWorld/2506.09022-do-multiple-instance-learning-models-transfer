@@ -13,6 +13,8 @@ set -euo pipefail
 
 cd /home/user
 
+export PYTHONUNBUFFERED="${PYTHONUNBUFFERED:-1}"
+export TORCH_NUM_THREADS="${TORCH_NUM_THREADS:-1}"
 export EPOCHS_SOURCE="${EPOCHS_SOURCE:-16}"
 export EPOCHS_TARGET="${EPOCHS_TARGET:-14}"
 bash scripts/reproduce.sh

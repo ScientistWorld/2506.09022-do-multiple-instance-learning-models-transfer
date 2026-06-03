@@ -23,8 +23,8 @@
 
 ## Remaining
 
-- Rerun the reproduction job after strengthening shared source-target
-  morphology in the synthetic benchmark.
+- Rerun the reproduction job on a GPU test node after strengthening
+  shared source-target morphology in the synthetic benchmark.
 - Compare the refreshed scores with `python validate.py --compare`.
 - If transferred ABMIL still does not beat random initialization by a clear
   margin, continue adjusting only scale and data difficulty while preserving
@@ -43,6 +43,10 @@
   generator now gives source subclasses within each target group a shared
   diagnostic direction, matching the paper's claim that pancancer pretraining
   learns reusable morphology.
+- The first rerun on the strengthened benchmark was submitted as CPU-only and
+  cancelled after 40 minutes because it emitted no method progress and wrote no
+  refreshed artifacts. The trainer now prints flushed epoch-level losses and
+  the next rerun requests one GPU for a quick, observable test.
 
 ## Deviations from Paper
 

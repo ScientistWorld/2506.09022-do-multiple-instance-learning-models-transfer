@@ -36,4 +36,5 @@
 
 ## Stop Justification
 - Not stopped. The method runs end-to-end, but the first completed score set
-  was too weak for `core_claim`; submitting a benchmark-adjusted rerun.
+  was too weak for `core_claim`; submitting an observable GPU rerun after the
+  CPU benchmark-adjusted run was cancelled for lack of progress output.
