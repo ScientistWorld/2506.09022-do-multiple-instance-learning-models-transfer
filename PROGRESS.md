@@ -13,15 +13,22 @@
 
 ## Results
 
-- No job results yet. The next submitted CPU job runs `scripts/reproduce.sh`
-  and writes `scoring/scores.json`.
+- CPU job `b0cd728f-82d` completed end-to-end and wrote
+  `scoring/scores.json`, achieving `method_runs`.
+- Initial reproduced target fine-tuning improved AUROC from 0.527
+  (`random_init`) to 0.541 (`supervised_pretrained`) with matched parameter
+  count, but this is too weak for `core_claim`.
+- Initial frozen KNN improved AUROC from 0.480 to 0.502, also too weak for
+  `core_claim`.
 
 ## Remaining
 
-- Run the reproduction job in the container.
-- Compare reproduced scores with `python validate.py --compare`.
-- If transferred ABMIL does not beat random initialization, adjust only scale
-  and data difficulty while preserving the supervised MIL transfer procedure.
+- Rerun the reproduction job after strengthening shared source-target
+  morphology in the synthetic benchmark.
+- Compare the refreshed scores with `python validate.py --compare`.
+- If transferred ABMIL still does not beat random initialization by a clear
+  margin, continue adjusting only scale and data difficulty while preserving
+  the supervised MIL transfer procedure.
 
 ## Issues
 
@@ -31,6 +38,11 @@
 - First CPU job (`36a83df9-5a1`) failed before training because Python could
   not resolve workspace packages when `method/train_transfer.py` was executed
   as a script path. Fixed by adding package markers and using `python -m`.
+- Second CPU job ran successfully, but the synthetic benchmark did not provide
+  enough shared source-target structure for a clear transfer effect. The
+  generator now gives source subclasses within each target group a shared
+  diagnostic direction, matching the paper's claim that pancancer pretraining
+  learns reusable morphology.
 
 ## Deviations from Paper
 

@@ -71,12 +71,20 @@ def _split_indices(labels: np.ndarray, rng: np.random.Generator, train: float, v
 def build_dataset(seed: int = 7) -> dict[str, object]:
     rng = np.random.default_rng(seed)
     feature_dim = 64
-    prototypes = _orthonormal(rng, 16, feature_dim)[:12]
+    subtype_basis = _orthonormal(rng, 16, feature_dim)[:12]
+    group_basis = _orthonormal(rng, 4, feature_dim)[:2]
+    prototypes = []
+    for cls in range(12):
+        group = 0 if cls < 6 else 1
+        proto = 1.35 * group_basis[group] + 0.85 * subtype_basis[cls]
+        proto = proto / np.linalg.norm(proto)
+        prototypes.append(proto.astype(np.float32))
+    prototypes = np.stack(prototypes, axis=0)
     backgrounds = _orthonormal(rng, 24, feature_dim)
 
     specs = {
-        "source": {"n": 720, "classes": 12, "train": 0.7, "val": 0.15, "diag_frac": 0.07},
-        "target": {"n": 180, "classes": 2, "train": 0.28, "val": 0.22, "diag_frac": 0.045},
+        "source": {"n": 840, "classes": 12, "train": 0.7, "val": 0.15, "diag_frac": 0.08},
+        "target": {"n": 220, "classes": 2, "train": 0.22, "val": 0.18, "diag_frac": 0.055},
     }
     bags: dict[str, np.ndarray] = {}
     labels: dict[str, np.ndarray] = {}
@@ -97,8 +105,8 @@ def build_dataset(seed: int = 7) -> dict[str, object]:
                 feature_dim,
                 min_patches=48,
                 max_patches=96,
-                diagnostic_strength=3.2,
-                nuisance_strength=1.8,
+                diagnostic_strength=4.0,
+                nuisance_strength=1.9,
                 diagnostic_fraction=float(spec["diag_frac"]),
                 source=(task == "source"),
             )

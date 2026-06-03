@@ -19,6 +19,4 @@ set -euo pipefail
 cd /home/user
 
 mkdir -p data/downloads/synthetic_mil
-if [ ! -e data/downloads/synthetic_mil/synthetic_mil.npz ]; then
-  python -m data.synthetic_mil --output data/downloads/synthetic_mil/synthetic_mil.npz
-fi
+python -m data.synthetic_mil --output data/downloads/synthetic_mil/synthetic_mil.npz
