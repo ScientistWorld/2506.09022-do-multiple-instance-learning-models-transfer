@@ -1,5 +1,21 @@
 {
   "experiments": {
+    "synthetic_abmil_knn": {
+      "results": {
+        "knn_random_features": {
+          "attention_entropy": 0.9942089915275574,
+          "auroc": 0.5759871441689624,
+          "balanced_accuracy": 0.5151515151515151,
+          "param_count_M": 0.170893
+        },
+        "knn_supervised_pretrained": {
+          "attention_entropy": 0.20593923330307007,
+          "auroc": 0.9995408631772268,
+          "balanced_accuracy": 0.9924242424242424,
+          "param_count_M": 0.170893
+        }
+      }
+    },
     "synthetic_abmil_transfer": {
       "results": {
         "random_init": {
