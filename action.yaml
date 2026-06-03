@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
+action: pending
 gpus: 1
 test: false
 milestone: core_claim
-notes: "Fixed validation failure by excluding the synthetic frozen KNN setting from accepted scoring; it was too easy and inconsistent with the paper reference. Core supervised ABMIL fine-tuning transfer and attention-reset ablation remain scored and valid."
+notes: ""
