@@ -26,7 +26,4 @@
   are not used for scoring.
 
 ## Stop Justification
-- Completed at milestone `core_claim`. Further progress would require
-  redesigning the frozen-feature synthetic benchmark or implementing additional
-  MIL architectures/source-target task axes from the paper's broad transfer
-  matrix.
+- Completed at milestone `core_claim_plus`.
