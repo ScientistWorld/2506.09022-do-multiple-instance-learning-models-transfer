@@ -37,8 +37,4 @@
 - Kept the current milestone at `core_claim` pending compute-job results.
 
 ## Stop Justification
-- Stopping at `secondary_claims`: the packaged environment now reproduces the
-  core ABMIL supervised MIL transfer claim and two secondary paper claims on a
-  compact synthetic MIL benchmark. Higher milestones would require implementing
-  more of the paper's large architecture/task matrix rather than fixing a
-  current blocker.
+- Completed at milestone `secondary_claims`.
