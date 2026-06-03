@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: pending
+action: submit
 gpus: 1
 test: false
 milestone: core_claim
-notes: ""
+notes: "Rerun ABMIL supervised MIL transfer after audit fix for stale outputs; regenerate fresh transfer and KNN artifacts, evaluate all experiments, and run validate.py --compare."
