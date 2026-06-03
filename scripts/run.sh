@@ -14,8 +14,9 @@ set -euo pipefail
 cd /home/user
 
 export PYTHONUNBUFFERED="${PYTHONUNBUFFERED:-1}"
-export OMP_NUM_THREADS="${OMP_NUM_THREADS:-1}"
-export MKL_NUM_THREADS="${MKL_NUM_THREADS:-1}"
+export TORCH_NUM_THREADS="${TORCH_NUM_THREADS:-1}"
+export EPOCHS_SOURCE="${EPOCHS_SOURCE:-14}"
+export EPOCHS_TARGET="${EPOCHS_TARGET:-14}"
 
-bash scripts/evaluate_train.sh outputs/synthetic_mil
-bash scripts/evaluate_test.sh outputs/synthetic_mil
+bash scripts/reproduce.sh
+python validate.py --compare

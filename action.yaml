@@ -1,4 +1,5 @@
-action: done
-gpus: 0
+action: submit
+gpus: 1
 test: false
-notes: "Deterministic stratified half-split over outputs/synthetic_mil; 35 train metrics and 35 test metrics across 2 experiments/5 methods; method sets match, KNN drops on test while transfer remains comparable with calibration metrics non-saturated; caveat: one transfer proposed test accuracy/AUROC ceiling but not all metrics or methods saturate."
+milestone: secondary_claims
+notes: "Rerun standard reproduction after restoring scripts/run.sh and expanding eval/evaluate.py to emit worst-class recall, NLL, and Brier metrics in scores.json."

@@ -16,6 +16,11 @@
 
 ## Results
 
+- Continuation after the split-evaluation pass restored the standard
+  reproduction job path and updated the main evaluator to report the same
+  robustness and calibration metrics as the train/test split. A fresh compute
+  rerun is being submitted to regenerate `scoring/scores.json` inside the
+  container, because local Python lacks NumPy.
 - CPU job `b0cd728f-82d` completed end-to-end and wrote
   `scoring/scores.json`, achieving `method_runs`.
 - Initial reproduced target fine-tuning improved AUROC from 0.527
