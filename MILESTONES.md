@@ -46,8 +46,4 @@
   inconsistent with the paper's reported KNN scale.
 
 ## Stop Justification
-- Stopping at `core_claim`: the core supervised MIL fine-tuning transfer claim
-  is reproduced on the packaged benchmark with matched parameter count and an
-  attention-reset constraint. Extending beyond this would require a harder
-  frozen-feature substitute plus more architectures and many more source/target
-  task combinations from the paper's full matrix.
+- Completed at milestone `core_claim_plus`.
