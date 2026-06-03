@@ -102,6 +102,9 @@
   `scoring/scores.json`, `scoring/scores_train.json`, and
   `scoring/scores_test.json` from the same regenerated prediction artifacts
   before running `python validate.py --compare`.
+- Final audit in this turn confirmed the refreshed artifacts are present and
+  `python validate.py --compare` passes. No additional compute job is needed
+  for the current `secondary_claims` package.
 
 ## Deviations from Paper
 
