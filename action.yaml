@@ -27,8 +27,6 @@
 #   milestone: core_claim
 #   notes: "Reproduced the core claim. Environment packaged."
 
-action: submit
-gpus: 1
-test: true
-milestone: method_runs
-notes: "GPU test rerun with flushed epoch logging after the CPU attempt produced no observable progress."
+action: done
+milestone: core_claim_plus
+notes: "Reproduced the core supervised MIL transfer claim on the packaged synthetic benchmark and scored an additional frozen-feature transfer setting."

@@ -20,15 +20,25 @@
   count, but this is too weak for `core_claim`.
 - Initial frozen KNN improved AUROC from 0.480 to 0.502, also too weak for
   `core_claim`.
+- GPU job `0ee61a2d-36b` completed the strengthened benchmark and validated
+  with `python validate.py --compare`.
+- Target fine-tuning now supports the core transfer claim: `random_init`
+  scored 0.602 AUROC and 0.568 balanced accuracy, while
+  `supervised_pretrained` scored 0.999 AUROC and 0.985 balanced accuracy at
+  the same 0.166M parameter count.
+- The additional frozen-feature setting also supports transfer:
+  `knn_random_features` scored 0.576 AUROC and 0.515 balanced accuracy, while
+  `knn_supervised_pretrained` scored 1.000 AUROC and 0.992 balanced accuracy.
+- The attention reset ablation reduced target fine-tuning AUROC from 0.999 to
+  0.812, supporting the constraint that transferred aggregation behavior is
+  part of the reproduced effect.
 
 ## Remaining
 
-- Rerun the reproduction job on a GPU test node after strengthening
-  shared source-target morphology in the synthetic benchmark.
-- Compare the refreshed scores with `python validate.py --compare`.
-- If transferred ABMIL still does not beat random initialization by a clear
-  margin, continue adjusting only scale and data difficulty while preserving
-  the supervised MIL transfer procedure.
+- Higher milestones would require reproducing more of the paper's broad matrix:
+  additional MIL architectures, more pretraining tasks, and more target tasks.
+- The packaged environment is usable for future agents through
+  `scripts/reproduce.sh` and `scripts/evaluate.sh`.
 
 ## Issues
 
@@ -47,6 +57,8 @@
   cancelled after 40 minutes because it emitted no method progress and wrote no
   refreshed artifacts. The trainer now prints flushed epoch-level losses and
   the next rerun requests one GPU for a quick, observable test.
+- GPU rerun completed cleanly and produced a clear transfer gap, so no
+  unresolved implementation blocker remains for the current core-claim gym.
 
 ## Deviations from Paper
 

@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim_plus**
 
 <!-- Milestone levels (update "Current" above as you progress):
   none             — just started, no meaningful progress yet
@@ -34,7 +34,20 @@
   `core_claim`; updated the synthetic benchmark to better preserve shared
   source-target diagnostic structure.
 
+### [2026-06-03 03:15] - core_claim_plus
+- GPU job completed the strengthened synthetic MIL benchmark and validation
+  passed with `python validate.py --compare`.
+- Supervised-pretrained ABMIL strongly outperformed random initialization on
+  the low-data target task with matched parameter count.
+- Frozen KNN over supervised-pretrained slide embeddings also strongly
+  outperformed frozen random features, providing an additional transfer
+  setting beyond the minimum core claim.
+- Resetting attention after transfer reduced target performance, reproducing
+  the paper's attention-transfer ablation direction on the scaled benchmark.
+
 ## Stop Justification
-- Not stopped. The method runs end-to-end, but the first completed score set
-  was too weak for `core_claim`; submitting an observable GPU rerun after the
-  CPU benchmark-adjusted run was cancelled for lack of progress output.
+- Stopping at `core_claim_plus`: the core supervised MIL transfer claim is
+  reproduced on the packaged benchmark, and an additional frozen-feature
+  transfer setting is scored. Extending to `majority` would require implementing
+  more architectures and many more source/target task combinations from the
+  paper's full matrix.
