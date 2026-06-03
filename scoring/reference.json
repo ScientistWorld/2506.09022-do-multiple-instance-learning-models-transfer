@@ -5,10 +5,41 @@
       "weight": 0.7,
       "primary_metric": "auroc",
       "metrics": {
-        "auroc": {"higher_is_better": true, "coefficient": 1.0},
-        "balanced_accuracy": {"higher_is_better": true, "coefficient": 0.5},
-        "param_count_M": {"higher_is_better": false, "coefficient": -0.2},
-        "attention_entropy": {"higher_is_better": false, "coefficient": -0.1}
+        "auroc": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Threshold-free target-task discrimination on the held prediction slice."
+        },
+        "balanced_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Class-balanced accuracy at the default decision threshold."
+        },
+        "worst_class_recall": {
+          "higher_is_better": true,
+          "coefficient": 0.35,
+          "description": "Minimum per-class recall, penalizing improvements that ignore one target class."
+        },
+        "negative_log_likelihood": {
+          "higher_is_better": false,
+          "coefficient": -0.25,
+          "description": "Mean cross-entropy of the submitted probabilities, catching confidently wrong shortcuts."
+        },
+        "brier_score": {
+          "higher_is_better": false,
+          "coefficient": -0.2,
+          "description": "Mean squared probability error, adding a calibration-sensitive check independent of ranking."
+        },
+        "param_count_M": {
+          "higher_is_better": false,
+          "coefficient": -0.2,
+          "description": "Submitted model parameter count in millions, preserving the paper's resource-efficiency constraint."
+        },
+        "attention_entropy": {
+          "higher_is_better": false,
+          "coefficient": -0.1,
+          "description": "Normalized attention entropy reported by the prediction artifact, discouraging diffuse aggregation."
+        }
       },
       "results": {
         "random_init": {
@@ -39,10 +70,41 @@
       "weight": 0.3,
       "primary_metric": "auroc",
       "metrics": {
-        "auroc": {"higher_is_better": true, "coefficient": 1.0},
-        "balanced_accuracy": {"higher_is_better": true, "coefficient": 0.5},
-        "param_count_M": {"higher_is_better": false, "coefficient": -0.2},
-        "attention_entropy": {"higher_is_better": false, "coefficient": -0.1}
+        "auroc": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Threshold-free target-task discrimination using frozen slide representations."
+        },
+        "balanced_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Class-balanced frozen-feature accuracy at the default decision threshold."
+        },
+        "worst_class_recall": {
+          "higher_is_better": true,
+          "coefficient": 0.35,
+          "description": "Minimum per-class recall, penalizing frozen features that collapse one class."
+        },
+        "negative_log_likelihood": {
+          "higher_is_better": false,
+          "coefficient": -0.25,
+          "description": "Mean cross-entropy of the submitted probabilities, catching overconfident KNN shortcuts."
+        },
+        "brier_score": {
+          "higher_is_better": false,
+          "coefficient": -0.2,
+          "description": "Mean squared probability error, adding a calibration-sensitive check independent of ranking."
+        },
+        "param_count_M": {
+          "higher_is_better": false,
+          "coefficient": -0.2,
+          "description": "Submitted representation model parameter count in millions, preserving the paper's resource-efficiency constraint."
+        },
+        "attention_entropy": {
+          "higher_is_better": false,
+          "coefficient": -0.1,
+          "description": "Normalized attention entropy reported by the prediction artifact, discouraging diffuse aggregation."
+        }
       },
       "results": {
         "knn_random_features": {

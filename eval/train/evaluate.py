@@ -20,6 +20,25 @@ def softmax(x: np.ndarray) -> np.ndarray:
     return e / e.sum(axis=1, keepdims=True)
 
 
+def negative_log_likelihood(probs: np.ndarray, y_true: np.ndarray) -> float:
+    clipped = np.clip(probs, 1e-12, 1.0)
+    return float(-np.log(clipped[np.arange(len(y_true)), y_true]).mean())
+
+
+def brier_score(probs: np.ndarray, y_true: np.ndarray) -> float:
+    target = np.zeros_like(probs, dtype=np.float64)
+    target[np.arange(len(y_true)), y_true] = 1.0
+    return float(np.mean(np.sum((probs - target) ** 2, axis=1)))
+
+
+def worst_class_recall(y_true: np.ndarray, y_pred: np.ndarray) -> float:
+    recalls = []
+    for label in sorted(int(v) for v in np.unique(y_true)):
+        mask = y_true == label
+        recalls.append(float(np.mean(y_pred[mask] == label)))
+    return float(min(recalls))
+
+
 def _stable_key(index: int, label: int) -> str:
     payload = f"{SPLIT_SALT}:{index}:{label}".encode("utf-8")
     return hashlib.sha256(payload).hexdigest()
@@ -49,6 +68,9 @@ def score_file(path: Path) -> tuple[str, str, dict[str, float], int]:
     y_pred = probs.argmax(axis=1)
     metrics = {
         "balanced_accuracy": float(balanced_accuracy_score(y_true, y_pred)),
+        "worst_class_recall": worst_class_recall(y_true, y_pred),
+        "negative_log_likelihood": negative_log_likelihood(probs, y_true),
+        "brier_score": brier_score(probs, y_true),
         "param_count_M": float(metadata.get("param_count_M", 0.0)),
         "attention_entropy": float(raw["attention_entropy"]),
     }
