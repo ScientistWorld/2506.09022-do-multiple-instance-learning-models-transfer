@@ -61,9 +61,9 @@ train/validation/test splits.
 
 # Evaluation Protocol
 
-Evaluation reads prediction artifacts written by a method and does not import
-method code. Each prediction artifact contains target-test labels, target-test
-logits, and metadata including the experiment and method name.
+Evaluation reads prediction artifacts written by a submitted system and does
+not import solution code. Each prediction artifact contains target-test labels,
+target-test logits, and metadata including the experiment and submission name.
 
 Metrics:
 
@@ -71,17 +71,17 @@ Metrics:
 - `balanced_accuracy`: balanced target-test classification accuracy.
 - `param_count_M`: trainable parameter count in millions; lower is better when
   predictive metrics are otherwise comparable.
-- `attention_entropy`: normalized average attention entropy; lower values
-  indicate more selective bag aggregation.
+- `attention_entropy`: compatibility name for normalized average bag-selection
+  entropy; lower values indicate more selective use of instances in a bag.
 
-The primary experiment compares target-task adaptation with and without a
-source-task initialization under the same data split, model size, and output
-format. It also includes an ablated transfer variant that removes part of the
-source initialization before target adaptation.
+The primary experiment compares target-task prediction quality across
+submission variants under the same data split, resource accounting, and output
+format. It also includes a controlled variant intended to test whether the
+transferred bag-level information is actually used.
 
-The secondary experiment scores frozen slide-level embeddings with a simple
-classifier fitted only on target training embeddings. Evaluation uses the
-method's written artifacts rather than rerunning the method.
+The secondary experiment scores fixed slide-level embeddings using only target
+training embeddings for calibration. Evaluation uses written artifacts rather
+than rerunning the submitted system.
 
 ---
 
@@ -392,6 +392,56 @@ method's written artifacts rather than rerunning the method.
 - Fixed `scripts/method.sh` to clear the configured output directory before
   rerunning the method. Current milestone remains `core_claim` until the new
   job validates both experiments.
+
+### [2026-06-03 03:27] - core_claim
+- Continued from an existing `core_claim` reproduction of ABMIL supervised
+  MIL transfer.
+- Added a separate frozen-feature target for KNN transfer evaluation so the
+  next job can test an additional paper evaluation mode without saturating the
+  fine-tuning target.
+- Kept the current milestone at `core_claim` pending compute-job results.
+
+</details>
+
+### Iteration 9: gpt-5.5 (verifier)
+- **Milestone**: `secondary_claims` | **Status**: done
+- **Working time**: 6m | **GPU**: 0.0h
+- **Jobs**: 7 total (5 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-03 03:59] - secondary_claims
+- Final verifier confirmed the claimed milestone is justified and no critical
+  gym-readiness issues remain.
+- Tightened method-agnostic documentation for from-scratch agents and reran
+  `python validate.py --compare`; all checks passed.
+
+### [2026-06-03 03:56] - secondary_claims
+- Final audit confirmed the implementation uses the paper's actual ABMIL
+  supervised MIL transfer computation at synthetic scale: source-task
+  pretraining, transferred target fine-tuning, frozen KNN slide embeddings,
+  and attention-reset ablation.
+- `python validate.py --compare` passed with method/eval separation,
+  artifact-reading evaluation, and train/test scoring checks.
+- The current ceiling remains `secondary_claims` because the environment
+  reproduces ABMIL transfer on a synthetic bag-feature benchmark, not the
+  paper's full real-WSI matrix across 11 architectures and 21 pretraining
+  tasks.
+
+### [2026-06-03 03:32] - secondary_claims
+- Reviewed completed GPU job `5d3d7070-394`; it exited successfully and ran
+  `scripts/reproduce.sh` followed by `python validate.py --compare`.
+- Fresh scoring now includes both accepted experiments:
+  `synthetic_abmil_transfer` and `synthetic_abmil_knn`.
+- Reproduced the main transfer effect: ABMIL fine-tuning improved from
+  0.602 AUROC for `random_init` to 0.999 AUROC for
+  `supervised_pretrained` at matched parameter count.
+- Reproduced secondary evidence: resetting transferred attention reduced AUROC
+  to 0.812, and frozen KNN improved from 0.554 AUROC with random features to
+  0.717 AUROC with supervised pretrained features.
+- Validation passed all scoring, method/eval separation, artifact-reading, and
+  shared-path checks.
 
 ### [2026-06-03 03:27] - core_claim
 - Continued from an existing `core_claim` reproduction of ABMIL supervised
