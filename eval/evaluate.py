@@ -1,0 +1,60 @@
+#!/usr/bin/env python3
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+import numpy as np
+from sklearn.metrics import balanced_accuracy_score, roc_auc_score
+
+
+def softmax(x: np.ndarray) -> np.ndarray:
+    z = x - x.max(axis=1, keepdims=True)
+    e = np.exp(z)
+    return e / e.sum(axis=1, keepdims=True)
+
+
+def score_file(path: Path) -> tuple[str, str, dict[str, float]]:
+    raw = np.load(path, allow_pickle=True)
+    metadata = json.loads(str(raw["metadata"].item()))
+    logits = raw["logits"].astype(np.float64)
+    y_true = raw["y_true"].astype(np.int64)
+    probs = softmax(logits)
+    y_pred = probs.argmax(axis=1)
+    metrics = {
+        "balanced_accuracy": float(balanced_accuracy_score(y_true, y_pred)),
+        "param_count_M": float(metadata.get("param_count_M", 0.0)),
+        "attention_entropy": float(raw["attention_entropy"]),
+    }
+    if probs.shape[1] == 2 and len(np.unique(y_true)) == 2:
+        metrics["auroc"] = float(roc_auc_score(y_true, probs[:, 1]))
+    else:
+        metrics["auroc"] = metrics["balanced_accuracy"]
+    return metadata["experiment"], metadata["method"], metrics
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--pred-dir", default="outputs/synthetic_mil")
+    parser.add_argument("--output", default="scoring/scores.json")
+    args = parser.parse_args()
+    pred_dir = Path(args.pred_dir)
+    paths = sorted(pred_dir.glob("*.npz"))
+    if not paths:
+        raise FileNotFoundError(f"No prediction files found in {pred_dir}")
+
+    scores: dict[str, dict[str, dict[str, float]]] = {"experiments": {}}
+    for path in paths:
+        experiment, method, metrics = score_file(path)
+        scores["experiments"].setdefault(experiment, {"results": {}})
+        scores["experiments"][experiment]["results"][method] = metrics
+
+    out = Path(args.output)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(scores, indent=2, sort_keys=True) + "\n")
+    print(json.dumps(scores, indent=2, sort_keys=True))
+
+
+if __name__ == "__main__":
+    main()

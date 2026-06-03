@@ -15,7 +15,11 @@
 
 ## Progress Log
 
-<!-- Write your progress here -->
+### [2026-06-03 00:00] - none
+- Read the paper and identified the core procedure: supervised MIL source
+  pretraining, transferred target fine-tuning, and frozen KNN evaluation.
+- Implemented the ABMIL method and method-agnostic evaluator.
+- Prepared scripts and scoring files for the first reproduction job.
 
 ## Stop Justification
-- Completed at milestone `none`.
+- Not stopped. First reproduction job is ready to submit.

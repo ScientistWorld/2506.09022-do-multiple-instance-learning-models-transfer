@@ -6,9 +6,14 @@
 # Usage:
 #   bash scripts/method.sh
 
-set -e
+set -euo pipefail
 
 cd /home/user
 
-# TODO: run the paper's method
-# TODO: call scripts/evaluate.sh to score
+bash scripts/download.sh
+python method/train_transfer.py \
+  --data data/downloads/synthetic_mil/synthetic_mil.npz \
+  --output-dir outputs/synthetic_mil \
+  --epochs-source "${EPOCHS_SOURCE:-14}" \
+  --epochs-target "${EPOCHS_TARGET:-14}"
+bash scripts/evaluate.sh outputs/synthetic_mil

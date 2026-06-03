@@ -13,8 +13,14 @@
 # Usage:
 #   bash scripts/baseline.sh <name>
 
-set -e
+set -euo pipefail
 
 cd /home/user
 
-# TODO: run baseline
+NAME="${1:-random_init}"
+if [ "$NAME" != "random_init" ]; then
+  echo "Only the random_init baseline is implemented; pass random_init or omit the argument." >&2
+  exit 2
+fi
+
+bash scripts/method.sh

@@ -1,15 +1,19 @@
-# Evaluation
+# Evaluation Protocol
 
-How success is measured. Describe only the metrics, targets, and evaluation procedure — do NOT describe the paper's method or how they achieved these results. Think of this as a general evaluation protocal for other scientists trying to solve the same problem, where they should not see this paper's solution.
+Evaluation reads prediction artifacts written by a method and does not import
+method code. Each prediction artifact contains target-test labels, target-test
+logits, and metadata including the experiment and method name.
 
-## Metrics
+Metrics:
 
-<!-- What metrics are used? How are they computed? What does higher/lower mean? -->
+- `auroc`: area under the ROC curve for the binary target task.
+- `balanced_accuracy`: balanced target-test classification accuracy.
+- `param_count_M`: trainable parameter count in millions; lower is better when
+  predictive metrics are otherwise comparable.
+- `attention_entropy`: normalized average attention entropy; lower values
+  indicate more selective bag aggregation.
 
-## Baselines and Targets
-
-<!-- What performance levels exist as reference points? Include the paper's reported numbers as targets, and any standard baselines. A scientist agent should know what "good" looks like. -->
-
-## Evaluation Protocol
-
-<!-- How should evaluation be run? What data split, what conditions? Any important details about how to compare fairly (e.g., fixed seeds, specific test sets, averaging over runs). -->
+The core comparison is between target fine-tuning from random initialization
+and target fine-tuning initialized from supervised source-task weights. A
+second frozen-feature comparison trains a k-nearest-neighbor classifier on
+target training slide embeddings and evaluates target test predictions.

@@ -2,19 +2,32 @@
 
 ## What Works
 
-<!-- What has been successfully reproduced so far. -->
+- Implemented the ABMIL computation used for the paper's transfer experiments:
+  patch embedding, gated attention pooling, slide embedding, and classifier.
+- Implemented supervised source-task pretraining, transferred target
+  fine-tuning, frozen KNN evaluation, random-initialized baseline, and
+  reset-attention ablation.
+- Implemented deterministic synthetic MIL bag data with sparse diagnostic
+  patches to preserve the paper's bag-feature interface without requiring
+  proprietary WSI assets.
 
 ## Results
 
-<!-- Reproduced numbers compared to the paper's reported numbers. -->
+- No job results yet. The next submitted CPU job runs `scripts/reproduce.sh`
+  and writes `scoring/scores.json`.
 
 ## Remaining
 
-<!-- What still needs to be done to reach higher milestones. -->
+- Run the reproduction job in the container.
+- Compare reproduced scores with `python validate.py --compare`.
+- If transferred ABMIL does not beat random initialization, adjust only scale
+  and data difficulty while preserving the supervised MIL transfer procedure.
 
 ## Issues
 
-<!-- Blockers, bugs, or difficulties encountered. -->
+- Original PC-108 source data is an institutional pancancer dataset and not
+  available in the workspace. Public WSI feature substitutes are possible but
+  substantially larger than needed for a first core-claim reproduction.
 
 ## Deviations from Paper
 
@@ -32,6 +45,12 @@
        - Wrote a generic model trained to approximate the method's outputs
          instead of implementing the method's computational steps
 
-     The test: could someone reading your code identify which algorithm from
-     the paper you implemented? If not, you replaced the method. -->
-
+- Data/resource substitution: the paper uses UNI patch embeddings extracted
+  from real whole-slide images and an institutional PC-108 pancancer source
+  task. This reproduction uses deterministic synthetic patch-feature bags with
+  sparse diagnostic instances. The substitution keeps the same computational
+  procedure: supervised source MIL training, weight transfer, target
+  fine-tuning, and frozen KNN over slide embeddings.
+- Scale substitution: the paper reports many MIL architectures, 21 pretraining
+  tasks, and 19 target tasks. The current reproduction implements the minimum
+  core claim with one architecture, one source task, and one target task.

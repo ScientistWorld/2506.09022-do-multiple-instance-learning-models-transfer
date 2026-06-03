@@ -1,0 +1,65 @@
+{
+  "experiments": {
+    "synthetic_abmil_transfer": {
+      "description": "ABMIL target-task finetuning from random initialization versus supervised source-task pretraining. Paper reference uses Table A6 ABMIL averages and the Table 5 reset-attention ablation.",
+      "weight": 0.7,
+      "primary_metric": "auroc",
+      "metrics": {
+        "auroc": {"higher_is_better": true, "coefficient": 1.0},
+        "balanced_accuracy": {"higher_is_better": true, "coefficient": 0.5},
+        "param_count_M": {"higher_is_better": false, "coefficient": -0.2},
+        "attention_entropy": {"higher_is_better": false, "coefficient": -0.1}
+      },
+      "results": {
+        "random_init": {
+          "type": "baseline",
+          "auroc": 0.747,
+          "balanced_accuracy": 0.747,
+          "param_count_M": 0.164,
+          "attention_entropy": 1.0
+        },
+        "supervised_pretrained": {
+          "type": "proposed",
+          "auroc": 0.761,
+          "balanced_accuracy": 0.761,
+          "param_count_M": 0.164,
+          "attention_entropy": 0.9
+        },
+        "reset_attention": {
+          "type": "proposed",
+          "auroc": 0.681,
+          "balanced_accuracy": 0.681,
+          "param_count_M": 0.164,
+          "attention_entropy": 1.0
+        }
+      }
+    },
+    "synthetic_abmil_knn": {
+      "description": "Frozen slide-embedding transfer using k-nearest neighbors on target training embeddings. Paper reference uses the reported PC-108 KNN improvement over random features from Figure 2.",
+      "weight": 0.3,
+      "primary_metric": "auroc",
+      "metrics": {
+        "auroc": {"higher_is_better": true, "coefficient": 1.0},
+        "balanced_accuracy": {"higher_is_better": true, "coefficient": 0.5},
+        "param_count_M": {"higher_is_better": false, "coefficient": -0.2},
+        "attention_entropy": {"higher_is_better": false, "coefficient": -0.1}
+      },
+      "results": {
+        "knn_random_features": {
+          "type": "baseline",
+          "auroc": 0.569,
+          "balanced_accuracy": 0.569,
+          "param_count_M": 0.164,
+          "attention_entropy": 1.0
+        },
+        "knn_supervised_pretrained": {
+          "type": "proposed",
+          "auroc": 0.667,
+          "balanced_accuracy": 0.667,
+          "param_count_M": 0.164,
+          "attention_entropy": 0.9
+        }
+      }
+    }
+  }
+}
