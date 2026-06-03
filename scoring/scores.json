@@ -6,13 +6,19 @@
           "attention_entropy": 0.994276762008667,
           "auroc": 0.5544049967126891,
           "balanced_accuracy": 0.5641025641025641,
-          "param_count_M": 0.170893
+          "brier_score": 0.5021916913313902,
+          "negative_log_likelihood": 0.6955785194165451,
+          "param_count_M": 0.170893,
+          "worst_class_recall": 0.2692307692307692
         },
         "knn_supervised_pretrained": {
           "attention_entropy": 0.33276990056037903,
-          "auroc": 0.7172912557527944,
+          "auroc": 0.7172912557527942,
           "balanced_accuracy": 0.6410256410256411,
-          "param_count_M": 0.170893
+          "brier_score": 0.44647906871848225,
+          "negative_log_likelihood": 0.6381117169145597,
+          "param_count_M": 0.170893,
+          "worst_class_recall": 0.358974358974359
         }
       }
     },
@@ -22,19 +28,28 @@
           "attention_entropy": 0.9754896759986877,
           "auroc": 0.6016988062442608,
           "balanced_accuracy": 0.5681818181818181,
-          "param_count_M": 0.165763
+          "brier_score": 0.48288492967241253,
+          "negative_log_likelihood": 0.6757789569274746,
+          "param_count_M": 0.165763,
+          "worst_class_recall": 0.5151515151515151
         },
         "reset_attention": {
           "attention_entropy": 0.911095917224884,
-          "auroc": 0.8119834710743803,
+          "auroc": 0.8119834710743802,
           "balanced_accuracy": 0.696969696969697,
-          "param_count_M": 0.165763
+          "brier_score": 0.4189890211268115,
+          "negative_log_likelihood": 0.6090064584485925,
+          "param_count_M": 0.165763,
+          "worst_class_recall": 0.5757575757575758
         },
         "supervised_pretrained": {
           "attention_entropy": 0.19121669232845306,
-          "auroc": 0.9988521579430671,
+          "auroc": 0.998852157943067,
           "balanced_accuracy": 0.9848484848484849,
-          "param_count_M": 0.165763
+          "brier_score": 0.04634968340779346,
+          "negative_log_likelihood": 0.12013046922469338,
+          "param_count_M": 0.165763,
+          "worst_class_recall": 0.9848484848484849
         }
       }
     }

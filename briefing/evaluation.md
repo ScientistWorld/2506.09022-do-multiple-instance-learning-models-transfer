@@ -13,11 +13,11 @@ Metrics:
 - `attention_entropy`: normalized average attention entropy; lower values
   indicate more selective bag aggregation.
 
-The core comparison is between target fine-tuning from random initialization
-and target fine-tuning initialized from supervised source-task weights. The
-attention-reset ablation tests whether transferred aggregation behavior, not
-only transferred patch embedding weights, contributes to the effect.
+The primary experiment compares target-task adaptation with and without a
+source-task initialization under the same data split, model size, and output
+format. It also includes an ablated transfer variant that removes part of the
+source initialization before target adaptation.
 
-The secondary comparison follows the paper's frozen-feature setting: slide
-embeddings are extracted without target fine-tuning, and a KNN classifier is
-fit using only target training embeddings.
+The secondary experiment scores frozen slide-level embeddings with a simple
+classifier fitted only on target training embeddings. Evaluation uses the
+method's written artifacts rather than rerunning the method.
