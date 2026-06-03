@@ -40,7 +40,7 @@ def main() -> None:
     parser.add_argument("--output", default="scoring/scores.json")
     parser.add_argument(
         "--experiments",
-        default="synthetic_abmil_transfer",
+        default="all",
         help="Comma-separated experiment names to score; use 'all' to score every artifact.",
     )
     args = parser.parse_args()
