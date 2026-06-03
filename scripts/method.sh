@@ -11,7 +11,7 @@ set -euo pipefail
 cd /home/user
 
 bash scripts/download.sh
-python method/train_transfer.py \
+python -m method.train_transfer \
   --data data/downloads/synthetic_mil/synthetic_mil.npz \
   --output-dir outputs/synthetic_mil \
   --epochs-source "${EPOCHS_SOURCE:-14}" \

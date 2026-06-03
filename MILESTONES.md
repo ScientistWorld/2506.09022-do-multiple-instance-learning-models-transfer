@@ -21,5 +21,10 @@
 - Implemented the ABMIL method and method-agnostic evaluator.
 - Prepared scripts and scoring files for the first reproduction job.
 
+### [2026-06-03 02:05] - none
+- CPU smoke job failed before method execution due to an import-path issue.
+- Patched package initialization and script entry points for stable container
+  execution.
+
 ## Stop Justification
 - Not stopped. First reproduction job is ready to submit.

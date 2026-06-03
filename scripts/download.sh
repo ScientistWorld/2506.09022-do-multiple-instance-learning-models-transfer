@@ -20,5 +20,5 @@ cd /home/user
 
 mkdir -p data/downloads/synthetic_mil
 if [ ! -e data/downloads/synthetic_mil/synthetic_mil.npz ]; then
-  python data/synthetic_mil.py --output data/downloads/synthetic_mil/synthetic_mil.npz
+  python -m data.synthetic_mil --output data/downloads/synthetic_mil/synthetic_mil.npz
 fi

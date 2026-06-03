@@ -28,6 +28,9 @@
 - Original PC-108 source data is an institutional pancancer dataset and not
   available in the workspace. Public WSI feature substitutes are possible but
   substantially larger than needed for a first core-claim reproduction.
+- First CPU job (`36a83df9-5a1`) failed before training because Python could
+  not resolve workspace packages when `method/train_transfer.py` was executed
+  as a script path. Fixed by adding package markers and using `python -m`.
 
 ## Deviations from Paper
 

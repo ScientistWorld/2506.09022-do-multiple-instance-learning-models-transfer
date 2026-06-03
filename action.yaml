@@ -31,4 +31,4 @@ action: submit
 gpus: 0
 test: true
 milestone: none
-notes: "CPU smoke job for the ABMIL supervised pretraining and transfer reproduction; expected to write scoring/scores.json."
+notes: "Retry CPU smoke job after fixing package imports; runs ABMIL source pretraining, transfer, KNN, and evaluation."

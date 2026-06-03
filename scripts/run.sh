@@ -13,4 +13,6 @@ set -euo pipefail
 
 cd /home/user
 
+export EPOCHS_SOURCE="${EPOCHS_SOURCE:-10}"
+export EPOCHS_TARGET="${EPOCHS_TARGET:-10}"
 bash scripts/reproduce.sh

@@ -27,4 +27,4 @@ cd /home/user
 mkdir -p scoring
 
 PRED_DIR="${1:-outputs/synthetic_mil}"
-python eval/evaluate.py --pred-dir "$PRED_DIR" --output scoring/scores.json
+python -m eval.evaluate --pred-dir "$PRED_DIR" --output scoring/scores.json
