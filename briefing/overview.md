@@ -6,6 +6,6 @@ model from a supervised pretrained source model improves downstream
 fine-tuning and frozen slide-embedding transfer over random initialization,
 even across different target tasks.
 
-This workspace reproduces the core claim with a compact ABMIL benchmark:
-supervised source pretraining, target fine-tuning, frozen KNN evaluation, a
+This workspace reproduces the core fine-tuning claim with a compact ABMIL
+benchmark: supervised source pretraining, target fine-tuning, a
 random-initialized baseline, and an attention-reset ablation.

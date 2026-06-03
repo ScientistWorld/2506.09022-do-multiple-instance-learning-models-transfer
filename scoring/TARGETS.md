@@ -8,11 +8,3 @@ ablation used to test whether transferred aggregation behavior matters.
 - **Constraint metrics**: `balanced_accuracy`, `param_count_M`, and
   `attention_entropy`
 - **How to run**: `bash scripts/reproduce.sh`, then `bash scripts/evaluate.sh`
-
-## Primary: synthetic_abmil_knn
-Tests whether frozen slide embeddings from a trained bag model are useful for a
-small target training set.
-- **Metric**: `auroc` (higher is better)
-- **Constraint metrics**: `balanced_accuracy`, `param_count_M`, and
-  `attention_entropy`
-- **How to run**: `bash scripts/reproduce.sh`, then `bash scripts/evaluate.sh`

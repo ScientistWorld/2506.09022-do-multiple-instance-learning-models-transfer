@@ -26,17 +26,15 @@
   scored 0.602 AUROC and 0.568 balanced accuracy, while
   `supervised_pretrained` scored 0.999 AUROC and 0.985 balanced accuracy at
   the same 0.166M parameter count.
-- The additional frozen-feature setting also supports transfer:
-  `knn_random_features` scored 0.576 AUROC and 0.515 balanced accuracy, while
-  `knn_supervised_pretrained` scored 1.000 AUROC and 0.992 balanced accuracy.
 - The attention reset ablation reduced target fine-tuning AUROC from 0.999 to
   0.812, supporting the constraint that transferred aggregation behavior is
   part of the reproduced effect.
 
 ## Remaining
 
-- Higher milestones would require reproducing more of the paper's broad matrix:
-  additional MIL architectures, more pretraining tasks, and more target tasks.
+- Higher milestones would require a harder frozen-feature transfer benchmark
+  and more of the paper's broad matrix: additional MIL architectures, more
+  pretraining tasks, and more target tasks.
 - The packaged environment is usable for future agents through
   `scripts/reproduce.sh` and `scripts/evaluate.sh`.
 
@@ -59,6 +57,9 @@
   the next rerun requests one GPU for a quick, observable test.
 - GPU rerun completed cleanly and produced a clear transfer gap, so no
   unresolved implementation blocker remains for the current core-claim gym.
+- The strengthened synthetic benchmark made frozen KNN transfer nearly
+  perfect, far above the paper's reported KNN scale. That setting is still
+  emitted by the method for inspection, but it is no longer a scored target.
 
 ## Deviations from Paper
 
@@ -83,5 +84,7 @@
   procedure: supervised source MIL training, weight transfer, target
   fine-tuning, and frozen KNN over slide embeddings.
 - Scale substitution: the paper reports many MIL architectures, 21 pretraining
-  tasks, and 19 target tasks. The current reproduction implements the minimum
-  core claim with one architecture, one source task, and one target task.
+  tasks, 19 target tasks, and frozen KNN evaluations. The current scored
+  reproduction implements the core fine-tuning claim with one architecture,
+  one source task, and one target task; the frozen KNN output is generated but
+  excluded from scoring because the synthetic substitute makes it too easy.

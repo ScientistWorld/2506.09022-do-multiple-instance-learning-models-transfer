@@ -20,6 +20,6 @@ Report all experiments listed in `scoring/TARGETS.md`.
 ## Compliance Checklist
 - [ ] Uses the provided source and target bag-feature splits only
 - [ ] Does not train on target validation or test labels
-- [ ] Reports target-test predictions for both transfer and frozen-feature settings
+- [ ] Reports target-test predictions for the transfer fine-tuning setting
 - [ ] Reports model parameter count in `scores.json`
 - [ ] Evaluation code does not import from `method/`

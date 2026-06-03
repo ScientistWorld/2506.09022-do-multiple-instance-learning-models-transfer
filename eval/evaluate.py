@@ -38,17 +38,27 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--pred-dir", default="outputs/synthetic_mil")
     parser.add_argument("--output", default="scoring/scores.json")
+    parser.add_argument(
+        "--experiments",
+        default="synthetic_abmil_transfer",
+        help="Comma-separated experiment names to score; use 'all' to score every artifact.",
+    )
     args = parser.parse_args()
     pred_dir = Path(args.pred_dir)
     paths = sorted(pred_dir.glob("*.npz"))
     if not paths:
         raise FileNotFoundError(f"No prediction files found in {pred_dir}")
+    selected = None if args.experiments == "all" else {name.strip() for name in args.experiments.split(",") if name.strip()}
 
     scores: dict[str, dict[str, dict[str, float]]] = {"experiments": {}}
     for path in paths:
         experiment, method, metrics = score_file(path)
+        if selected is not None and experiment not in selected:
+            continue
         scores["experiments"].setdefault(experiment, {"results": {}})
         scores["experiments"][experiment]["results"][method] = metrics
+    if not scores["experiments"]:
+        raise ValueError(f"No prediction artifacts matched experiments={args.experiments!r}")
 
     out = Path(args.output)
     out.parent.mkdir(parents=True, exist_ok=True)

@@ -28,5 +28,5 @@
 #   notes: "Reproduced the core claim. Environment packaged."
 
 action: done
-milestone: core_claim_plus
-notes: "Reproduced the core supervised MIL transfer claim on the packaged synthetic benchmark and scored an additional frozen-feature transfer setting."
+milestone: core_claim
+notes: "Reproduced the core supervised MIL fine-tuning transfer claim on the packaged synthetic benchmark with matched parameter count and attention-reset ablation."

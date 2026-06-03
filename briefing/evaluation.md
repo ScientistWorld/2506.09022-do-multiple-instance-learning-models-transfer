@@ -14,6 +14,6 @@ Metrics:
   indicate more selective bag aggregation.
 
 The core comparison is between target fine-tuning from random initialization
-and target fine-tuning initialized from supervised source-task weights. A
-second frozen-feature comparison trains a k-nearest-neighbor classifier on
-target training slide embeddings and evaluates target test predictions.
+and target fine-tuning initialized from supervised source-task weights. The
+attention-reset ablation tests whether transferred aggregation behavior, not
+only transferred patch embedding weights, contributes to the effect.
