@@ -34,20 +34,24 @@
   part of the reproduced effect.
 - Continuation audit found that frozen KNN artifacts were generated but
   filtered out of default scoring despite being listed in `reference.json`.
-  The evaluator and target docs were updated so this additional setting is
-  scored by default after the next reproduction run.
+  The evaluator and target docs were briefly updated to score this additional
+  setting.
 - Job `f1ba5790-5b4` completed successfully after the scoring fix. The frozen
   KNN experiment now scores `knn_random_features` at 0.576 AUROC and
   `knn_supervised_pretrained` at 1.000 AUROC, while the target fine-tuning
   scores remain unchanged.
 - The job ran `python validate.py --compare`; all scoring and separation
   checks passed.
+- External validation rejected the frozen KNN score as too far from the paper
+  reference. This is a benchmark-design issue: the synthetic frozen-feature
+  setting is too easy. KNN has therefore been removed from accepted scoring and
+  the milestone restored to `core_claim`.
 
 ## Remaining
 
-- Higher milestones beyond `core_claim_plus` would require more of the paper's
-  broad matrix: additional MIL architectures, more pretraining tasks, and more
-  target tasks.
+- Higher milestones would require redesigning the frozen-feature benchmark to
+  match the paper scale or implementing more of the paper's broad matrix:
+  additional MIL architectures, more pretraining tasks, and more target tasks.
 - The packaged environment is usable for future agents through
   `scripts/reproduce.sh` and `scripts/evaluate.sh`.
 
@@ -71,9 +75,9 @@
 - GPU rerun completed cleanly and produced a clear transfer gap, so no
   unresolved implementation blocker remains for the current core-claim gym.
 - The strengthened synthetic benchmark made frozen KNN transfer very strong,
-  above the paper's reported KNN scale. The setting is now scored because it
-  is an additional paper evaluation mode, but this scale mismatch remains a
-  documented limitation of the synthetic substitute.
+  above the paper's reported KNN scale. The setting remains emitted by the
+  method for inspection, but is excluded from scoring because the scale
+  mismatch failed validation.
 
 ## Deviations from Paper
 
@@ -98,6 +102,6 @@
   procedure: supervised source MIL training, weight transfer, target
   fine-tuning, and frozen KNN over slide embeddings.
 - Scale substitution: the paper reports many MIL architectures, 21 pretraining
-  tasks, and 19 target tasks. The current scored reproduction implements one
-  architecture, one source task, one target task, target fine-tuning, an
-  attention-reset ablation, and frozen KNN transfer.
+  tasks, 19 target tasks, and frozen KNN evaluations. The current scored
+  reproduction implements the core fine-tuning claim with one architecture,
+  one source task, one target task, and an attention-reset ablation.
