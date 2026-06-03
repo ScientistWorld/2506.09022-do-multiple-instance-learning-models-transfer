@@ -82,6 +82,10 @@
   can be scored again without saturating the main fine-tuning benchmark. The
   next submitted GPU job will regenerate data, rerun ABMIL transfer, evaluate
   all artifacts, and validate the updated scoring contract.
+- Continuation audit on 2026-06-03 confirmed the method/eval separation and
+  actual ABMIL transfer implementation. It also found that KNN is listed in
+  `TARGETS.md` but has not yet been regenerated in `scores.json`, and fixed a
+  stale-output risk by clearing `outputs/synthetic_mil` before each method run.
 
 ## Deviations from Paper
 
