@@ -36,6 +36,12 @@
   filtered out of default scoring despite being listed in `reference.json`.
   The evaluator and target docs were updated so this additional setting is
   scored by default after the next reproduction run.
+- Job `f1ba5790-5b4` completed successfully after the scoring fix. The frozen
+  KNN experiment now scores `knn_random_features` at 0.576 AUROC and
+  `knn_supervised_pretrained` at 1.000 AUROC, while the target fine-tuning
+  scores remain unchanged.
+- The job ran `python validate.py --compare`; all scoring and separation
+  checks passed.
 
 ## Remaining
 
