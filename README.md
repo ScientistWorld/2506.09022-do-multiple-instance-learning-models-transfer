@@ -130,4 +130,4 @@ only transferred patch embedding weights, contributes to the effect.
 **Current: core_claim**
 
 ## Stop Justification
-- Completed at milestone `core_claim_plus`.
+- Completed at milestone `core_claim`.
