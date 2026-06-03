@@ -37,21 +37,33 @@
   The evaluator and target docs were briefly updated to score this additional
   setting.
 - Job `f1ba5790-5b4` completed successfully after the scoring fix. The frozen
-  KNN experiment now scores `knn_random_features` at 0.576 AUROC and
+  KNN experiment initially scored `knn_random_features` at 0.576 AUROC and
   `knn_supervised_pretrained` at 1.000 AUROC, while the target fine-tuning
-  scores remain unchanged.
+  scores remained unchanged.
 - The job ran `python validate.py --compare`; all scoring and separation
   checks passed.
-- External validation rejected the frozen KNN score as too far from the paper
-  reference. This is a benchmark-design issue: the synthetic frozen-feature
-  setting is too easy. KNN has therefore been removed from accepted scoring and
-  the milestone restored to `core_claim`.
+- External validation rejected that frozen KNN score as too far from the paper
+  reference. This was a benchmark-design issue: the synthetic frozen-feature
+  setting was too easy. A separate, noisier frozen-feature target was added so
+  KNN transfer could be evaluated without saturating.
+- GPU job `5d3d7070-394` completed the corrected benchmark and passed
+  `python validate.py --compare`.
+- Accepted final transfer results:
+  `random_init` scored 0.602 AUROC and 0.568 balanced accuracy,
+  `supervised_pretrained` scored 0.999 AUROC and 0.985 balanced accuracy, and
+  `reset_attention` scored 0.812 AUROC and 0.697 balanced accuracy.
+- Accepted final frozen KNN results: `knn_random_features` scored 0.554 AUROC
+  and 0.564 balanced accuracy, while `knn_supervised_pretrained` scored 0.717
+  AUROC and 0.641 balanced accuracy.
+- The current milestone is `secondary_claims`: the environment validates the
+  main fine-tuning transfer claim, the attention-reset secondary claim, and the
+  frozen-feature KNN secondary claim.
 
 ## Remaining
 
-- Higher milestones would require redesigning the frozen-feature benchmark to
-  match the paper scale or implementing more of the paper's broad matrix:
-  additional MIL architectures, more pretraining tasks, and more target tasks.
+- Higher milestones would require implementing more of the paper's broad
+  matrix: additional MIL architectures, more pretraining tasks, more target
+  tasks, and larger real WSI feature datasets.
 - The packaged environment is usable for future agents through
   `scripts/reproduce.sh` and `scripts/evaluate.sh`.
 
@@ -72,16 +84,14 @@
   cancelled after 40 minutes because it emitted no method progress and wrote no
   refreshed artifacts. The trainer now prints flushed epoch-level losses and
   the next rerun requests one GPU for a quick, observable test.
-- GPU rerun completed cleanly and produced a clear transfer gap, so no
-  unresolved implementation blocker remains for the current core-claim gym.
-- The strengthened synthetic benchmark made frozen KNN transfer very strong,
-  above the paper's reported KNN scale. The setting remains emitted by the
-  method for inspection, but is excluded from scoring because the scale
-  mismatch failed validation.
-- Current turn: added a separate, noisier frozen-feature target so KNN transfer
-  can be scored again without saturating the main fine-tuning benchmark. The
-  next submitted GPU job will regenerate data, rerun ABMIL transfer, evaluate
-  all artifacts, and validate the updated scoring contract.
+- GPU reruns completed cleanly and produced clear transfer gaps, so no
+  unresolved implementation blocker remains for the current gym.
+- The strengthened synthetic benchmark first made frozen KNN transfer too
+  strong, above the paper's reported KNN scale. The accepted final benchmark
+  uses a separate noisier frozen-feature target and includes KNN in scoring.
+- Current turn: reviewed job `5d3d7070-394`; the regenerated data, ABMIL
+  transfer runs, frozen KNN runs, evaluation, and validation all completed
+  successfully.
 - Continuation audit on 2026-06-03 confirmed the method/eval separation and
   actual ABMIL transfer implementation. It also found that KNN is listed in
   `TARGETS.md` but has not yet been regenerated in `scores.json`, and fixed a
