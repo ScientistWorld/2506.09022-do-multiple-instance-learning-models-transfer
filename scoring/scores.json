@@ -3,15 +3,15 @@
     "synthetic_abmil_knn": {
       "results": {
         "knn_random_features": {
-          "attention_entropy": 0.9944756627082825,
-          "auroc": 0.48000000000000004,
-          "balanced_accuracy": 0.47777777777777775,
+          "attention_entropy": 0.9942089915275574,
+          "auroc": 0.5759871441689624,
+          "balanced_accuracy": 0.5151515151515151,
           "param_count_M": 0.170893
         },
         "knn_supervised_pretrained": {
-          "attention_entropy": 0.582892119884491,
-          "auroc": 0.5022222222222222,
-          "balanced_accuracy": 0.4777777777777778,
+          "attention_entropy": 0.20593923330307007,
+          "auroc": 0.9995408631772268,
+          "balanced_accuracy": 0.9924242424242424,
           "param_count_M": 0.170893
         }
       }
@@ -19,21 +19,21 @@
     "synthetic_abmil_transfer": {
       "results": {
         "random_init": {
-          "attention_entropy": 0.9937947988510132,
-          "auroc": 0.5269135802469136,
-          "balanced_accuracy": 0.5,
+          "attention_entropy": 0.9754896759986877,
+          "auroc": 0.6016988062442608,
+          "balanced_accuracy": 0.5681818181818181,
           "param_count_M": 0.165763
         },
         "reset_attention": {
-          "attention_entropy": 0.9928754568099976,
-          "auroc": 0.52,
-          "balanced_accuracy": 0.5555555555555556,
+          "attention_entropy": 0.911095917224884,
+          "auroc": 0.8119834710743803,
+          "balanced_accuracy": 0.696969696969697,
           "param_count_M": 0.165763
         },
         "supervised_pretrained": {
-          "attention_entropy": 0.58684241771698,
-          "auroc": 0.5412345679012346,
-          "balanced_accuracy": 0.5222222222222221,
+          "attention_entropy": 0.19121669232845306,
+          "auroc": 0.9988521579430671,
+          "balanced_accuracy": 0.9848484848484849,
           "param_count_M": 0.165763
         }
       }
