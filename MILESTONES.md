@@ -4,6 +4,12 @@
 
 ## Progress Log
 
+### [2026-06-03 03:59] - secondary_claims
+- Final verifier confirmed the claimed milestone is justified and no critical
+  gym-readiness issues remain.
+- Tightened method-agnostic documentation for from-scratch agents and reran
+  `python validate.py --compare`; all checks passed.
+
 ### [2026-06-03 03:56] - secondary_claims
 - Final audit confirmed the implementation uses the paper's actual ABMIL
   supervised MIL transfer computation at synthetic scale: source-task

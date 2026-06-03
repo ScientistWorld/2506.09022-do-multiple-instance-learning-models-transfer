@@ -1,3 +1,3 @@
 action: done
 milestone: secondary_claims
-notes: "Final audit passed: ABMIL supervised MIL transfer, attention-reset ablation, and frozen KNN are packaged and validated on the synthetic bag-feature benchmark."
+notes: "Final verification passed; workspace is ready for gym use at secondary_claims with synthetic-data limitation documented."
