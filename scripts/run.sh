@@ -19,4 +19,6 @@ export EPOCHS_SOURCE="${EPOCHS_SOURCE:-14}"
 export EPOCHS_TARGET="${EPOCHS_TARGET:-14}"
 
 bash scripts/reproduce.sh
+bash scripts/evaluate_train.sh outputs/synthetic_mil
+bash scripts/evaluate_test.sh outputs/synthetic_mil
 python validate.py --compare

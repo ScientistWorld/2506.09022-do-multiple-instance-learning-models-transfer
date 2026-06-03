@@ -94,13 +94,14 @@
 - The strengthened synthetic benchmark first made frozen KNN transfer too
   strong, above the paper's reported KNN scale. The accepted final benchmark
   uses a separate noisier frozen-feature target and includes KNN in scoring.
-- Current turn: reviewed job `5d3d7070-394`; the regenerated data, ABMIL
-  transfer runs, frozen KNN runs, evaluation, and validation all completed
-  successfully.
-- Continuation audit on 2026-06-03 confirmed the method/eval separation and
-  actual ABMIL transfer implementation. It also found that KNN is listed in
-  `TARGETS.md` but has not yet been regenerated in `scores.json`, and fixed a
-  stale-output risk by clearing `outputs/synthetic_mil` before each method run.
+- Current turn: audited the packaged ABMIL transfer implementation and
+  confirmed it uses the paper's actual supervised MIL transfer computation:
+  source-task ABMIL training, transferred target fine-tuning, frozen KNN over
+  slide embeddings, and attention-reset ablation.
+- Updated `scripts/run.sh` so the next submitted job refreshes
+  `scoring/scores.json`, `scoring/scores_train.json`, and
+  `scoring/scores_test.json` from the same regenerated prediction artifacts
+  before running `python validate.py --compare`.
 
 ## Deviations from Paper
 

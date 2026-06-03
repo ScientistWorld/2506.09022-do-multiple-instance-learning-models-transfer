@@ -1,2 +1,5 @@
-action: done
-notes: "Made scripts/download.sh idempotent for the synthetic data artifact and corrected its generated size estimate."
+action: submit
+gpus: 1
+test: true
+milestone: secondary_claims
+notes: "Regenerate ABMIL transfer, frozen KNN, train-slice, and test-slice scores from fresh artifacts, then validate the packaged environment."
