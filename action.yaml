@@ -1,4 +1,4 @@
-action: submit
+action: done
 gpus: 0
 test: false
-notes: "Run evaluate_train.sh and evaluate_test.sh on existing outputs/synthetic_mil prediction artifacts; populate scores_train/test."
+notes: "Deterministic stratified half-split over outputs/synthetic_mil; 35 train metrics and 35 test metrics across 2 experiments/5 methods; method sets match, KNN drops on test while transfer remains comparable with calibration metrics non-saturated; caveat: one transfer proposed test accuracy/AUROC ceiling but not all metrics or methods saturate."
