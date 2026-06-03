@@ -10,7 +10,7 @@
 # Update the storage estimate below as you add downloads.
 #
 # Estimated total download size: 0 GB
-# Estimated disk usage after generation: <1 MB
+# Estimated disk usage after generation: ~25 MB
 #
 # This paper-specific benchmark is generated locally and reproducibly.
 
@@ -19,4 +19,6 @@ set -euo pipefail
 cd /home/user
 
 mkdir -p data/downloads/synthetic_mil
-python -m data.synthetic_mil --output data/downloads/synthetic_mil/synthetic_mil.npz
+if [ ! -f data/downloads/synthetic_mil/synthetic_mil.npz ]; then
+  python -m data.synthetic_mil --output data/downloads/synthetic_mil/synthetic_mil.npz
+fi
