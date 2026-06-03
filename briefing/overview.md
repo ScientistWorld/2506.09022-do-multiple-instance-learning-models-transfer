@@ -8,4 +8,5 @@ even across different target tasks.
 
 This workspace reproduces the core fine-tuning claim with a compact ABMIL
 benchmark: supervised source pretraining, target fine-tuning, a
-random-initialized baseline, and an attention-reset ablation.
+random-initialized baseline, an attention-reset ablation, and a separate
+frozen-feature KNN transfer setting.

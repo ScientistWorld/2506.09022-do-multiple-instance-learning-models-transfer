@@ -17,3 +17,7 @@ The core comparison is between target fine-tuning from random initialization
 and target fine-tuning initialized from supervised source-task weights. The
 attention-reset ablation tests whether transferred aggregation behavior, not
 only transferred patch embedding weights, contributes to the effect.
+
+The secondary comparison follows the paper's frozen-feature setting: slide
+embeddings are extracted without target fine-tuning, and a KNN classifier is
+fit using only target training embeddings.

@@ -83,8 +83,35 @@ def build_dataset(seed: int = 7) -> dict[str, object]:
     backgrounds = _orthonormal(rng, 24, feature_dim)
 
     specs = {
-        "source": {"n": 840, "classes": 12, "train": 0.7, "val": 0.15, "diag_frac": 0.08},
-        "target": {"n": 220, "classes": 2, "train": 0.22, "val": 0.18, "diag_frac": 0.055},
+        "source": {
+            "n": 840,
+            "classes": 12,
+            "train": 0.7,
+            "val": 0.15,
+            "diag_frac": 0.08,
+            "diag_strength": 4.0,
+            "nuisance_strength": 1.9,
+        },
+        "target": {
+            "n": 220,
+            "classes": 2,
+            "train": 0.22,
+            "val": 0.18,
+            "diag_frac": 0.055,
+            "diag_strength": 4.0,
+            "nuisance_strength": 1.9,
+        },
+        # A separate frozen-feature target keeps the core fine-tuning result
+        # intact while making KNN transfer less saturated than the main target.
+        "knn_target": {
+            "n": 260,
+            "classes": 2,
+            "train": 0.30,
+            "val": 0.10,
+            "diag_frac": 0.035,
+            "diag_strength": 2.35,
+            "nuisance_strength": 2.45,
+        },
     }
     bags: dict[str, np.ndarray] = {}
     labels: dict[str, np.ndarray] = {}
@@ -105,8 +132,8 @@ def build_dataset(seed: int = 7) -> dict[str, object]:
                 feature_dim,
                 min_patches=48,
                 max_patches=96,
-                diagnostic_strength=4.0,
-                nuisance_strength=1.9,
+                diagnostic_strength=float(spec["diag_strength"]),
+                nuisance_strength=float(spec["nuisance_strength"]),
                 diagnostic_fraction=float(spec["diag_frac"]),
                 source=(task == "source"),
             )
@@ -136,16 +163,22 @@ def save_dataset(path: Path, seed: int = 7) -> None:
         path,
         source_bags=data["bags"]["source"],
         target_bags=data["bags"]["target"],
+        knn_target_bags=data["bags"]["knn_target"],
         source_labels=data["labels"]["source"],
         target_labels=data["labels"]["target"],
+        knn_target_labels=data["labels"]["knn_target"],
         source_diag_indices=data["diag_indices"]["source"],
         target_diag_indices=data["diag_indices"]["target"],
+        knn_target_diag_indices=data["diag_indices"]["knn_target"],
         source_train=data["splits"]["source"]["train"],
         source_val=data["splits"]["source"]["val"],
         source_test=data["splits"]["source"]["test"],
         target_train=data["splits"]["target"]["train"],
         target_val=data["splits"]["target"]["val"],
         target_test=data["splits"]["target"]["test"],
+        knn_target_train=data["splits"]["knn_target"]["train"],
+        knn_target_val=data["splits"]["knn_target"]["val"],
+        knn_target_test=data["splits"]["knn_target"]["test"],
         feature_dim=np.array(data["feature_dim"], dtype=np.int64),
         source_classes=np.array(data["source_classes"], dtype=np.int64),
         target_classes=np.array(data["target_classes"], dtype=np.int64),
@@ -155,7 +188,7 @@ def save_dataset(path: Path, seed: int = 7) -> None:
 
 def load_dataset(path: str | Path) -> dict[str, object]:
     raw = np.load(path, allow_pickle=True)
-    return {
+    out = {
         "source": {
             "bags": raw["source_bags"],
             "labels": raw["source_labels"].astype(np.int64),
@@ -171,6 +204,13 @@ def load_dataset(path: str | Path) -> dict[str, object]:
         "target_classes": int(raw["target_classes"]),
         "seed": int(raw["seed"]),
     }
+    if "knn_target_bags" in raw:
+        out["knn_target"] = {
+            "bags": raw["knn_target_bags"],
+            "labels": raw["knn_target_labels"].astype(np.int64),
+            "splits": {k: raw[f"knn_target_{k}"].astype(np.int64) for k in ("train", "val", "test")},
+        }
+    return out
 
 
 def main() -> None:

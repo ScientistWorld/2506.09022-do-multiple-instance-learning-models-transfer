@@ -78,6 +78,10 @@
   above the paper's reported KNN scale. The setting remains emitted by the
   method for inspection, but is excluded from scoring because the scale
   mismatch failed validation.
+- Current turn: added a separate, noisier frozen-feature target so KNN transfer
+  can be scored again without saturating the main fine-tuning benchmark. The
+  next submitted GPU job will regenerate data, rerun ABMIL transfer, evaluate
+  all artifacts, and validate the updated scoring contract.
 
 ## Deviations from Paper
 
@@ -102,6 +106,6 @@
   procedure: supervised source MIL training, weight transfer, target
   fine-tuning, and frozen KNN over slide embeddings.
 - Scale substitution: the paper reports many MIL architectures, 21 pretraining
-  tasks, 19 target tasks, and frozen KNN evaluations. The current scored
-  reproduction implements the core fine-tuning claim with one architecture,
-  one source task, one target task, and an attention-reset ablation.
+  tasks, 19 target tasks, and frozen KNN evaluations. The current reproduction
+  implements one architecture, one source task, a fine-tuning target task, a
+  separate frozen-feature target task, and an attention-reset ablation.

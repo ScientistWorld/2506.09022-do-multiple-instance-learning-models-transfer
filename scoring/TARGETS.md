@@ -8,3 +8,12 @@ ablation used to test whether transferred aggregation behavior matters.
 - **Constraint metrics**: `balanced_accuracy`, `param_count_M`, and
   `attention_entropy`
 - **How to run**: `bash scripts/reproduce.sh`, then `bash scripts/evaluate.sh`
+
+## Secondary: synthetic_abmil_knn
+Tests frozen slide-embedding transfer with a KNN classifier fitted only on
+target training embeddings. This captures the paper's frozen-feature evaluation
+without allowing target fine-tuning to repair poor source representations.
+- **Metric**: `auroc` (higher is better)
+- **Constraint metrics**: `balanced_accuracy`, `param_count_M`, and
+  `attention_entropy`
+- **How to run**: `bash scripts/reproduce.sh`, then `bash scripts/evaluate.sh`

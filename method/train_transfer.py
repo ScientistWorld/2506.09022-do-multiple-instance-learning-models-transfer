@@ -162,6 +162,7 @@ def main() -> None:
     device = torch.device("cuda" if args.device == "auto" and torch.cuda.is_available() else "cpu")
     ds = load_dataset(args.data)
     source, target = ds["source"], ds["target"]
+    knn_target = ds.get("knn_target", target)
     out_dir = Path(args.output_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     print(
@@ -226,13 +227,27 @@ def main() -> None:
         torch.save(target_model.state_dict(), out_dir / f"{name}.pt")
         print(f"[train_transfer] saved target run {name} stats={target_stats}", flush=True)
 
-    # Frozen feature transfer: fit KNN on target training slide embeddings.
+    # Frozen feature transfer: fit KNN on a target training set using frozen
+    # slide embeddings from the source-task model, matching the paper's KNN
+    # transfer protocol without fine-tuning the aggregator.
     source_model.eval()
     random_feature_model = ABMIL(**model_kwargs(ds["feature_dim"], ds["source_classes"])).to(device).eval()
     for name, feature_model in {"knn_random_features": random_feature_model, "knn_supervised_pretrained": source_model}.items():
         print(f"[train_transfer] extracting frozen features for {name}", flush=True)
-        train_pred = predict(feature_model, target["bags"], target["labels"], target["splits"]["train"], device)
-        test_pred = predict(feature_model, target["bags"], target["labels"], target["splits"]["test"], device)
+        train_pred = predict(
+            feature_model,
+            knn_target["bags"],
+            knn_target["labels"],
+            knn_target["splits"]["train"],
+            device,
+        )
+        test_pred = predict(
+            feature_model,
+            knn_target["bags"],
+            knn_target["labels"],
+            knn_target["splits"]["test"],
+            device,
+        )
         k = min(20, len(train_pred["y_true"]))
         clf = KNeighborsClassifier(n_neighbors=k, weights="distance")
         clf.fit(train_pred["features"], train_pred["y_true"])
