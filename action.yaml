@@ -1,5 +1,2 @@
-action: submit
-gpus: 1
-test: false
-milestone: secondary_claims
-notes: "Rerun standard reproduction after restoring scripts/run.sh and expanding eval/evaluate.py to emit worst-class recall, NLL, and Brier metrics in scores.json."
+action: done
+notes: "Made scripts/download.sh idempotent for the synthetic data artifact and corrected its generated size estimate."
