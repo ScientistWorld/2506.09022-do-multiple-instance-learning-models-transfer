@@ -1,0 +1,77 @@
+{
+  "_meta": {
+    "slice": "train",
+    "split": "deterministic_stratified_half_by_prediction_row",
+    "split_salt": "synthetic_mil_agent_eval_v1"
+  },
+  "experiments": {
+    "synthetic_abmil_knn": {
+      "_examples": {
+        "knn_random_features": 78,
+        "knn_supervised_pretrained": 78
+      },
+      "_meta": {
+        "slice": "train"
+      },
+      "results": {
+        "knn_random_features": {
+          "attention_entropy": 0.9881783127784729,
+          "auroc": 0.4838921761998686,
+          "balanced_accuracy": 0.47435897435897434,
+          "brier_score": 0.5261291412557677,
+          "negative_log_likelihood": 0.7230430215308186,
+          "param_count_M": 0.009133,
+          "worst_class_recall": 0.4358974358974359
+        },
+        "knn_supervised_pretrained": {
+          "attention_entropy": 0.9718099236488342,
+          "auroc": 0.6094674556213018,
+          "balanced_accuracy": 0.5512820512820513,
+          "brier_score": 0.4875447155934924,
+          "negative_log_likelihood": 0.6810902029926438,
+          "param_count_M": 0.009133,
+          "worst_class_recall": 0.358974358974359
+        }
+      }
+    },
+    "synthetic_abmil_transfer": {
+      "_examples": {
+        "random_init": 66,
+        "reset_attention": 66,
+        "supervised_pretrained": 66
+      },
+      "_meta": {
+        "slice": "train"
+      },
+      "results": {
+        "random_init": {
+          "attention_entropy": 0.9878870844841003,
+          "auroc": 0.5528007346189163,
+          "balanced_accuracy": 0.5151515151515151,
+          "brier_score": 0.5130483638864501,
+          "negative_log_likelihood": 0.7065764350738306,
+          "param_count_M": 0.008483,
+          "worst_class_recall": 0.06060606060606061
+        },
+        "reset_attention": {
+          "attention_entropy": 0.9917712807655334,
+          "auroc": 0.5114784205693297,
+          "balanced_accuracy": 0.45454545454545453,
+          "brier_score": 0.5000843293079772,
+          "negative_log_likelihood": 0.6927936425157178,
+          "param_count_M": 0.008483,
+          "worst_class_recall": 0.3939393939393939
+        },
+        "supervised_pretrained": {
+          "attention_entropy": 0.9721249341964722,
+          "auroc": 0.4885215794306703,
+          "balanced_accuracy": 0.45454545454545453,
+          "brier_score": 0.5174805039339572,
+          "negative_log_likelihood": 0.7110181766158475,
+          "param_count_M": 0.008483,
+          "worst_class_recall": 0.24242424242424243
+        }
+      }
+    }
+  }
+}

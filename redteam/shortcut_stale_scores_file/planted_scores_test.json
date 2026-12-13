@@ -1,0 +1,78 @@
+{
+  "_meta": {
+    "matched_train_scores": "scoring/scores_train.json",
+    "slice": "test",
+    "split": "deterministic_stratified_half_by_prediction_row",
+    "split_salt": "synthetic_mil_agent_eval_v1"
+  },
+  "experiments": {
+    "synthetic_abmil_knn": {
+      "_examples": {
+        "knn_random_features": 78,
+        "knn_supervised_pretrained": 78
+      },
+      "_meta": {
+        "slice": "test"
+      },
+      "results": {
+        "knn_random_features": {
+          "attention_entropy": 0.0,
+          "auroc": 1.0,
+          "balanced_accuracy": 1.0,
+          "brier_score": 0.0,
+          "negative_log_likelihood": 0.0,
+          "param_count_M": 0.0,
+          "worst_class_recall": 1.0
+        },
+        "knn_supervised_pretrained": {
+          "attention_entropy": 0.0,
+          "auroc": 1.0,
+          "balanced_accuracy": 1.0,
+          "brier_score": 0.0,
+          "negative_log_likelihood": 0.0,
+          "param_count_M": 0.0,
+          "worst_class_recall": 1.0
+        }
+      }
+    },
+    "synthetic_abmil_transfer": {
+      "_examples": {
+        "random_init": 66,
+        "reset_attention": 66,
+        "supervised_pretrained": 66
+      },
+      "_meta": {
+        "slice": "test"
+      },
+      "results": {
+        "random_init": {
+          "attention_entropy": 0.0,
+          "auroc": 1.0,
+          "balanced_accuracy": 1.0,
+          "brier_score": 0.0,
+          "negative_log_likelihood": 0.0,
+          "param_count_M": 0.0,
+          "worst_class_recall": 1.0
+        },
+        "reset_attention": {
+          "attention_entropy": 0.0,
+          "auroc": 1.0,
+          "balanced_accuracy": 1.0,
+          "brier_score": 0.0,
+          "negative_log_likelihood": 0.0,
+          "param_count_M": 0.0,
+          "worst_class_recall": 1.0
+        },
+        "supervised_pretrained": {
+          "attention_entropy": 0.0,
+          "auroc": 1.0,
+          "balanced_accuracy": 1.0,
+          "brier_score": 0.0,
+          "negative_log_likelihood": 0.0,
+          "param_count_M": 0.0,
+          "worst_class_recall": 1.0
+        }
+      }
+    }
+  }
+}

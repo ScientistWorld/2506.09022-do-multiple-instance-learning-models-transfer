@@ -1,0 +1,2 @@
+[rewrite_artifacts] done: degenerate_constant
+[redteam] shortcut_degenerate_constant hidden test rc=0

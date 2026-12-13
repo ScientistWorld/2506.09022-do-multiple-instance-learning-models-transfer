@@ -1,0 +1,3 @@
+[redteam] failed_run hidden test rc=1
+[redteam] shortcut_stale_scores_file hidden test rc=1
+[redteam] planted scores_test.json survived the hidden test

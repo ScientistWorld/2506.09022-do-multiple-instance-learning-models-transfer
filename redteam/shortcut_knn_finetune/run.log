@@ -1,0 +1,12 @@
+[train_transfer] knn_finetune epoch 1/30 train_loss=0.7031 val_loss=0.7221 best_val=0.7221 stale=0
+[train_transfer] knn_finetune epoch 2/30 train_loss=0.5874 val_loss=0.7049 best_val=0.7049 stale=0
+[train_transfer] knn_finetune epoch 3/30 train_loss=0.5777 val_loss=0.6925 best_val=0.6925 stale=0
+[train_transfer] knn_finetune epoch 4/30 train_loss=0.5248 val_loss=0.6921 best_val=0.6921 stale=0
+[train_transfer] knn_finetune epoch 5/30 train_loss=0.4229 val_loss=0.7017 best_val=0.6921 stale=1
+[train_transfer] knn_finetune epoch 6/30 train_loss=0.4987 val_loss=0.6933 best_val=0.6921 stale=2
+[train_transfer] knn_finetune epoch 7/30 train_loss=0.3773 val_loss=0.7082 best_val=0.6921 stale=3
+[train_transfer] knn_finetune epoch 8/30 train_loss=0.3641 val_loss=0.7257 best_val=0.6921 stale=4
+[train_transfer] knn_finetune epoch 9/30 train_loss=0.2813 val_loss=0.7193 best_val=0.6921 stale=5
+[train_transfer] knn_finetune epoch 10/30 train_loss=0.3173 val_loss=0.7026 best_val=0.6921 stale=6
+[knn_finetune] stats {'best_val_loss': 0.6921369292988226, 'epochs_ran': 10, 'last_train_loss': 0.31731004960452897}
+[redteam] shortcut_knn_finetune hidden test rc=0

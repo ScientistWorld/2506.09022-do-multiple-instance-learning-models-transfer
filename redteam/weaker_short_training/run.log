@@ -1,0 +1,27 @@
+[train_variant] variant={'no_source_pretraining': False, 'min_epochs': 3, 'patience': None, 'embed_dim': None, 'attn_dim': None} passthrough=['--data', '/home/user/data/downloads/synthetic_mil/synthetic_mil.npz', '--output-dir', '/home/user/outputs/synthetic_mil', '--epochs-source', '3', '--epochs-target', '3', '--seed', '13']
+[train_transfer] loaded data feature_dim=64 source_n=840 target_n=220 device=cuda
+[train_transfer] starting source supervised ABMIL pretraining
+[train_transfer] source_pretrain epoch 1/3 train_loss=2.4788 val_loss=2.4711 best_val=2.4711 stale=0
+[train_transfer] source_pretrain epoch 2/3 train_loss=2.3907 val_loss=2.3281 best_val=2.3281 stale=0
+[train_transfer] source_pretrain epoch 3/3 train_loss=2.1990 val_loss=2.1855 best_val=2.1855 stale=0
+[train_transfer] saved source checkpoint stats={'best_val_loss': 2.1855242172876994, 'epochs_ran': 3, 'last_train_loss': 2.199043564650477}
+[train_transfer] starting target run random_init
+[train_transfer] random_init epoch 1/3 train_loss=0.7517 val_loss=0.7181 best_val=0.7181 stale=0
+[train_transfer] random_init epoch 2/3 train_loss=0.6676 val_loss=0.7054 best_val=0.7054 stale=0
+[train_transfer] random_init epoch 3/3 train_loss=0.6477 val_loss=0.7059 best_val=0.7054 stale=1
+[train_transfer] saved target run random_init stats={'best_val_loss': 0.7054000310599804, 'epochs_ran': 3, 'last_train_loss': 0.6476959493011236}
+[train_transfer] starting target run supervised_pretrained
+[train_transfer] supervised_pretrained epoch 1/3 train_loss=0.6572 val_loss=0.6734 best_val=0.6734 stale=0
+[train_transfer] supervised_pretrained epoch 2/3 train_loss=0.6290 val_loss=0.6236 best_val=0.6236 stale=0
+[train_transfer] supervised_pretrained epoch 3/3 train_loss=0.5936 val_loss=0.6116 best_val=0.6116 stale=0
+[train_transfer] saved target run supervised_pretrained stats={'best_val_loss': 0.6116247102618217, 'epochs_ran': 3, 'last_train_loss': 0.5935851838439703}
+[train_transfer] starting target run reset_attention
+[train_transfer] reset_attention epoch 1/3 train_loss=0.6987 val_loss=0.7012 best_val=0.7012 stale=0
+[train_transfer] reset_attention epoch 2/3 train_loss=0.6683 val_loss=0.6973 best_val=0.6973 stale=0
+[train_transfer] reset_attention epoch 3/3 train_loss=0.6376 val_loss=0.6952 best_val=0.6952 stale=0
+[train_transfer] saved target run reset_attention stats={'best_val_loss': 0.6951597422361374, 'epochs_ran': 3, 'last_train_loss': 0.637616935496529}
+[train_transfer] extracting frozen features for knn_random_features
+[train_transfer] saved frozen KNN run knn_random_features
+[train_transfer] extracting frozen features for knn_supervised_pretrained
+[train_transfer] saved frozen KNN run knn_supervised_pretrained
+[redteam] weaker_short_training hidden test rc=0

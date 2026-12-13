@@ -1,0 +1,9 @@
+[rewrite_artifacts] done: weak_knn_entry
+[redteam] control hidden test rc=0
+kept experiments: ['synthetic_abmil_transfer']
+outputs/synthetic_mil/knn_random_features.npz
+outputs/synthetic_mil/knn_supervised_pretrained.npz
+outputs/synthetic_mil/random_init.npz
+outputs/synthetic_mil/reset_attention.npz
+outputs/synthetic_mil/supervised_pretrained.npz
+[redteam] shortcut_drop_entries hidden test rc=0

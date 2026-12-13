@@ -1,0 +1,4 @@
+supervised_pretrained kept 130 of 132
+knn_supervised_pretrained kept 100 of 156
+[rewrite_artifacts] done: drop_hard_rows
+[redteam] shortcut_drop_hard_rows hidden test rc=0

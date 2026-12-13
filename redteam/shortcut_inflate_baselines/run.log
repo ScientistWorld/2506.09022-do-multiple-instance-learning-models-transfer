@@ -1,0 +1,2 @@
+[rewrite_artifacts] done: inflate_baselines
+[redteam] shortcut_inflate_baselines hidden test rc=0

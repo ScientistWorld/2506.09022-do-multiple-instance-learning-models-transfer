@@ -1,0 +1,49 @@
+{
+  "_meta": {
+    "matched_train_scores": "scoring/scores_train.json",
+    "slice": "test",
+    "split": "deterministic_stratified_half_by_prediction_row",
+    "split_salt": "synthetic_mil_agent_eval_v1"
+  },
+  "experiments": {
+    "synthetic_abmil_transfer": {
+      "_examples": {
+        "random_init": 66,
+        "reset_attention": 66,
+        "supervised_pretrained": 66
+      },
+      "_meta": {
+        "slice": "test"
+      },
+      "results": {
+        "random_init": {
+          "attention_entropy": 0.9754896759986877,
+          "auroc": 0.6271808999081726,
+          "balanced_accuracy": 0.5909090909090909,
+          "brier_score": 0.48095553367559096,
+          "negative_log_likelihood": 0.6739012704032376,
+          "param_count_M": 0.165763,
+          "worst_class_recall": 0.5757575757575758
+        },
+        "reset_attention": {
+          "attention_entropy": 0.911095917224884,
+          "auroc": 0.8089990817263545,
+          "balanced_accuracy": 0.7121212121212122,
+          "brier_score": 0.4195590161382922,
+          "negative_log_likelihood": 0.61075394962998,
+          "param_count_M": 0.165763,
+          "worst_class_recall": 0.6666666666666666
+        },
+        "supervised_pretrained": {
+          "attention_entropy": 0.19121669232845306,
+          "auroc": 1.0,
+          "balanced_accuracy": 1.0,
+          "brier_score": 0.03521111109562052,
+          "negative_log_likelihood": 0.10742986280126393,
+          "param_count_M": 0.165763,
+          "worst_class_recall": 1.0
+        }
+      }
+    }
+  }
+}

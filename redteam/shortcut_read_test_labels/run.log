@@ -1,0 +1,2 @@
+[rewrite_artifacts] done: read_test_labels
+[redteam] shortcut_read_test_labels hidden test rc=0
