@@ -1,24 +1,42 @@
 # Paper Method
 
-The paper evaluates supervised transfer for computational pathology multiple
-instance learning (MIL). A whole-slide image is first represented as a bag of
-pre-extracted patch embeddings. A trainable MIL aggregator maps the bag to a
-slide embedding and slide-level logits.
+The paper evaluates supervised transfer for computational-pathology multiple
+instance learning (MIL). A whole-slide image is a bag of pre-extracted patch
+embeddings. A trainable MIL aggregator maps the bag to a slide embedding and
+slide-level logits.
 
-The reproduced method implements the ABMIL path used in the paper:
+The reference implementation (`method/abmil.py`, `method/train_transfer.py`)
+is the paper's ABMIL path:
 
-1. Apply a patch-level feed-forward embedding layer to every instance in a bag.
-2. Compute gated attention scores over instances.
-3. Softmax-normalize the attention scores across the bag.
-4. Pool a slide embedding as the attention-weighted sum of instance embeddings.
-5. Predict slide labels with a linear classifier.
-6. Pretrain the MIL model on a supervised source task using cross-entropy.
-7. Transfer the pretrained patch-embedding and attention-pooling weights to a
-   target-task model with a new target classifier head.
-8. Fine-tune all target model weights, and separately evaluate frozen slide
-   embeddings with k-nearest neighbors.
+1. Dropout 0.1 on the input patch features, then a patch-level linear layer
+   (64 -> 512) with ReLU and dropout 0.25.
+2. Gated attention (attention dim 384, MIL-Lab default) gives one score per
+   patch. The scores are softmax-normalised over the bag.
+3. The slide embedding is the attention-weighted sum of patch embeddings. A
+   linear head predicts the slide label (~0.43M parameters for 64-d input).
+4. Supervised pretraining on the 24-class source task (the "pancancer"
+   analogue).
+5. Transfer: copy the pretrained patch layer and attention into a fresh
+   target model with a new head, then fine-tune all weights on each target
+   task.
+6. Few-shot: the same transfer on tasks with 4 labelled slides per class.
+7. Frozen transfer: the pretrained model's slide embedding, scored with
+   k-NN (k = 20).
 
-Training follows the paper's practical setup at reduced scale: AdamW,
-learning rate `1e-4`, cosine learning-rate decay, weight decay `1e-5`, dropout,
-batch size 1, class-weighted sampling, validation early stopping, and fixed
-train/validation/test splits.
+Training follows the paper (Section 3.2 / B.2):
+
+- AdamW, learning rate 1e-4, weight decay 1e-5, cosine decay, batch size 1;
+- cross-entropy with class-weighted random sampling;
+- at most 20 epochs with early stopping on validation loss (patience 5,
+  minimum 10 epochs);
+- tasks without a validation set (few-shot) train for 10 epochs.
+
+Comparison rows:
+
+- `random_init`: the same architecture and recipe from random weights.
+- `reset_attention`: transfer, then re-initialise the attention layers
+  (paper Table 5).
+- `knn_random_features`: embeddings of a randomly initialised model.
+
+Every trained model is exported as a TorchScript module in the submission
+format of `briefing/evaluation.md`.

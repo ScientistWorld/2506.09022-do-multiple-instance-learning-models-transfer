@@ -38,12 +38,16 @@ class ABMIL(nn.Module):
         self,
         in_dim: int,
         num_classes: int,
-        embed_dim: int = 128,
-        attn_dim: int = 128,
+        embed_dim: int = 512,
+        attn_dim: int = 384,
         hidden_dims: list[int] | None = None,
         dropout: float = 0.25,
+        input_dropout: float = 0.1,
     ) -> None:
         super().__init__()
+        # Paper (B.2): dropout 0.1 on the pre-extracted patch features and 0.25
+        # after every feed-forward layer.
+        self.input_dropout = nn.Dropout(input_dropout)
         self.patch_embed = make_mlp(in_dim, hidden_dims or [], embed_dim, dropout)
         self.global_attn = GatedAttention(embed_dim, attn_dim, dropout)
         self.classifier = nn.Linear(embed_dim, num_classes)
@@ -64,7 +68,7 @@ class ABMIL(nn.Module):
     def forward_features(
         self, x: torch.Tensor, mask: torch.Tensor | None = None, return_attention: bool = False
     ) -> tuple[torch.Tensor, torch.Tensor | None]:
-        h = self.patch_embed(x)
+        h = self.patch_embed(self.input_dropout(x))
         attention = self.global_attn(h, mask)
         slide_features = torch.bmm(attention, h).squeeze(1)
         return slide_features, attention.squeeze(1) if return_attention else None

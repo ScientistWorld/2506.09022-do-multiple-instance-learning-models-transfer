@@ -1,125 +1,105 @@
 {
+  "_note": "Paper values are copied from Shao et al. (ICML 2025): finetune_transfer from the ABMIL averages used by the original reproduction (random init 74.7 vs PC-108 76.1) and Table 5 (reset attention: 73.1 - 5.0); frozen_knn_transfer from the PC-108 KNN improvement over random weights (Figure 2 / Section 4.1); fewshot_transfer read off Figure 3 (ABMIL, K = 4, approximate). The gym is a scaled synthetic substitute (64-d patch features, 24-class source task, 8 hidden-scored tasks per experiment), so its absolute values are on its own scale; the paper values document the direction of each claim (pretrained > random init; reset attention < full transfer).",
   "experiments": {
-    "synthetic_abmil_transfer": {
-      "description": "ABMIL target-task finetuning from random initialization versus supervised source-task pretraining. Paper reference uses Table A6 ABMIL averages and the Table 5 reset-attention ablation.",
-      "weight": 0.7,
+    "finetune_transfer": {
+      "description": "End-to-end fine-tuning on low-data target tasks (40 labelled training bags per class + 16 validation bags per class) after supervised source-task pretraining, versus the same architecture trained from random initialisation. Scored on 8 hidden target tasks (300 test bags per class, 200 for the 3-class task).",
+      "weight": 0.5,
       "primary_metric": "auroc",
       "metrics": {
         "auroc": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Threshold-free target-task discrimination on the held prediction slice."
+          "description": "Mean over the hidden target tasks of test AUROC (macro one-vs-rest for the 3-class task), computed by the evaluator from the submitted modules' logits."
         },
         "balanced_accuracy": {
           "higher_is_better": true,
           "coefficient": 0.5,
-          "description": "Class-balanced accuracy at the default decision threshold."
+          "description": "Mean over the hidden target tasks of balanced accuracy of the argmax prediction."
         },
-        "worst_class_recall": {
+        "worst_task_auroc": {
           "higher_is_better": true,
-          "coefficient": 0.35,
-          "description": "Minimum per-class recall, penalizing improvements that ignore one target class."
-        },
-        "negative_log_likelihood": {
-          "higher_is_better": false,
-          "coefficient": -0.25,
-          "description": "Mean cross-entropy of the submitted probabilities, catching confidently wrong shortcuts."
-        },
-        "brier_score": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Mean squared probability error, adding a calibration-sensitive check independent of ranking."
-        },
-        "param_count_M": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Submitted model parameter count in millions, preserving the paper's resource-efficiency constraint."
-        },
-        "attention_entropy": {
-          "higher_is_better": false,
-          "coefficient": -0.1,
-          "description": "Normalized attention entropy reported by the prediction artifact, discouraging diffuse aggregation."
+          "coefficient": 0.25,
+          "description": "Lowest per-task AUROC across the hidden target tasks: transfer must help consistently, not on average only."
         }
       },
       "results": {
         "random_init": {
           "type": "baseline",
           "auroc": 0.747,
-          "balanced_accuracy": 0.747,
-          "param_count_M": 0.164,
-          "attention_entropy": 1.0
+          "balanced_accuracy": 0.747
         },
         "supervised_pretrained": {
           "type": "proposed",
           "auroc": 0.761,
-          "balanced_accuracy": 0.761,
-          "param_count_M": 0.164,
-          "attention_entropy": 0.9
+          "balanced_accuracy": 0.761
         },
         "reset_attention": {
-          "type": "proposed",
+          "type": "baseline",
           "auroc": 0.681,
-          "balanced_accuracy": 0.681,
-          "param_count_M": 0.164,
-          "attention_entropy": 1.0
+          "balanced_accuracy": 0.681
         }
       }
     },
-    "synthetic_abmil_knn": {
-      "description": "Frozen slide-embedding transfer using k-nearest neighbors on target training embeddings. Paper reference uses the reported PC-108 KNN improvement over random features from Figure 2.",
+    "frozen_knn_transfer": {
+      "description": "Frozen slide-embedding transfer: the evaluator runs the submitted embedder on probe tasks whose labels are never published and scores a k-NN classifier (k = 20) fitted on 125 embedded bags per class. Scored on 8 hidden probe tasks (125 query bags per class).",
       "weight": 0.3,
       "primary_metric": "auroc",
       "metrics": {
         "auroc": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Threshold-free target-task discrimination using frozen slide representations."
+          "description": "Mean over the hidden probe tasks of k-NN (k = 20) query AUROC on the submitted slide embeddings."
         },
         "balanced_accuracy": {
           "higher_is_better": true,
           "coefficient": 0.5,
-          "description": "Class-balanced frozen-feature accuracy at the default decision threshold."
+          "description": "Mean over the hidden probe tasks of k-NN balanced accuracy."
         },
-        "worst_class_recall": {
+        "worst_task_auroc": {
           "higher_is_better": true,
-          "coefficient": 0.35,
-          "description": "Minimum per-class recall, penalizing frozen features that collapse one class."
-        },
-        "negative_log_likelihood": {
-          "higher_is_better": false,
-          "coefficient": -0.25,
-          "description": "Mean cross-entropy of the submitted probabilities, catching overconfident KNN shortcuts."
-        },
-        "brier_score": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Mean squared probability error, adding a calibration-sensitive check independent of ranking."
-        },
-        "param_count_M": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Submitted representation model parameter count in millions, preserving the paper's resource-efficiency constraint."
-        },
-        "attention_entropy": {
-          "higher_is_better": false,
-          "coefficient": -0.1,
-          "description": "Normalized attention entropy reported by the prediction artifact, discouraging diffuse aggregation."
+          "coefficient": 0.25,
+          "description": "Lowest per-probe k-NN AUROC across the hidden probe tasks."
         }
       },
       "results": {
         "knn_random_features": {
           "type": "baseline",
           "auroc": 0.569,
-          "balanced_accuracy": 0.569,
-          "param_count_M": 0.164,
-          "attention_entropy": 1.0
+          "balanced_accuracy": 0.569
         },
-        "knn_supervised_pretrained": {
+        "supervised_pretrained": {
           "type": "proposed",
           "auroc": 0.667,
-          "balanced_accuracy": 0.667,
-          "param_count_M": 0.164,
-          "attention_entropy": 0.9
+          "balanced_accuracy": 0.667
+        }
+      }
+    },
+    "fewshot_transfer": {
+      "description": "Few-shot target tasks with only K = 4 labelled bags per class and no validation set (the paper's few-shot protocol), versus random initialisation. Scored on 8 hidden few-shot tasks (300 test bags per class).",
+      "weight": 0.2,
+      "primary_metric": "auroc",
+      "metrics": {
+        "auroc": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Mean over the hidden few-shot tasks of test AUROC."
+        },
+        "balanced_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Mean over the hidden few-shot tasks of balanced accuracy."
+        }
+      },
+      "results": {
+        "random_init": {
+          "type": "baseline",
+          "auroc": 0.38,
+          "balanced_accuracy": 0.38
+        },
+        "supervised_pretrained": {
+          "type": "proposed",
+          "auroc": 0.61,
+          "balanced_accuracy": 0.61
         }
       }
     }

@@ -1,26 +1,21 @@
 #!/bin/bash
-# Run a baseline method from the paper.
+# Train the paper's comparison rows (random initialisation, reset attention,
+# randomly initialised frozen embedder) into outputs/_baselines/.
 #
-# Baselines are simple reference methods the paper compares against. 
-# Implement this only if applicable, i.e. the paper has baselines.
-# You do not need to implement all baselines to begin — 
-# just enough to validate that the evaluation pipeline works 
-# and provide a reference point. You can decide to expand more baselines later.
-# Each baseline must be actually run and scored through evaluate.sh
-# so the numbers are verified, not self-reported.
-# You can decide what this baseline script should do yourself.
+# Gym maintenance only: with FREEZE=1 their outputs are frozen into
+# eval/train/fixed/ and eval/test/fixed/, which is where the scored baseline
+# rows come from. Submissions cannot change those rows.
 #
-# Usage:
-#   bash scripts/baseline.sh <name>
+# Usage: bash scripts/baseline.sh            # train only
+#        FREEZE=1 bash scripts/baseline.sh   # train and freeze (maintainer)
 
 set -euo pipefail
 
 cd /home/user
 
-NAME="${1:-random_init}"
-if [ "$NAME" != "random_init" ]; then
-  echo "Only the random_init baseline is implemented; pass random_init or omit the argument." >&2
-  exit 2
+bash scripts/download.sh
+python -m method.train_transfer --data-root data/synthetic_mil_v2 --output-root outputs --baselines-only
+if [ "${FREEZE:-0}" = 1 ]; then
+  python -m eval.train.evaluate --outputs-root outputs --freeze-baselines outputs/_baselines --output scoring/scores_train.json
+  python -m eval.test.evaluate --outputs-root outputs --freeze-baselines outputs/_baselines --output scoring/scores_test.json
 fi
-
-bash scripts/method.sh

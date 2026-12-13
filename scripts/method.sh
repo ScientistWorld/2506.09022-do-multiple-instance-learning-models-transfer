@@ -1,22 +1,15 @@
 #!/bin/bash
-# Run the paper's proposed method.
+# Run the paper's proposed method (supervised source pretraining + transfer)
+# with code in method/, writing the submission outputs/supervised_pretrained/,
+# then score it on the public dev tasks.
 #
-# This script trains/runs the paper's method using code in method/.
-#
-# Usage:
-#   bash scripts/method.sh
+# Usage: bash scripts/method.sh   (extra arguments go to method.train_transfer)
 
 set -euo pipefail
 
 cd /home/user
 
-OUTPUT_DIR="${OUTPUT_DIR:-outputs/synthetic_mil}"
-
 bash scripts/download.sh
-rm -rf "$OUTPUT_DIR"
-python -m method.train_transfer \
-  --data data/downloads/synthetic_mil/synthetic_mil.npz \
-  --output-dir "$OUTPUT_DIR" \
-  --epochs-source "${EPOCHS_SOURCE:-14}" \
-  --epochs-target "${EPOCHS_TARGET:-14}"
-bash scripts/evaluate.sh "$OUTPUT_DIR"
+python -m method.train_transfer --data-root data/synthetic_mil_v2 --output-root outputs \
+  --method-name supervised_pretrained "$@"
+bash scripts/evaluate.sh
