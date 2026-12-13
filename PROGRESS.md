@@ -64,6 +64,31 @@
   main fine-tuning transfer claim, the attention-reset secondary claim, and the
   frozen-feature KNN secondary claim.
 
+### Hardening iteration (2026-12-13)
+
+The bullets above describe the previous gym. They are superseded by
+`HARDENING.md`.
+
+- **New world.** A secret-seeded synthetic MIL world lives in
+  `eval/test/world.py`; public data is in `data/synthetic_mil_v2/`.
+  Submissions are TorchScript modules scored by the evaluator.
+- **Experiments.** `finetune_transfer` (8 hidden tasks), `frozen_knn_transfer`
+  (8 unpublished probe tasks, evaluator-side k-NN) and `fewshot_transfer`
+  (32 hidden tasks, K = 4).
+- **Reference.** Hidden test, seed 13:
+
+  | experiment | reference | random init |
+  |---|---|---|
+  | fine-tuning | 0.849 | 0.709 |
+  | frozen k-NN | 0.836 | 0.533 |
+  | few-shot | 0.565 | 0.510 |
+
+  Seed sd is ≈ 0.003 (FT) and ≈ 0.006 (FS).
+- **A better variant scores higher.** LP-FT beats the reference on every
+  paired seed (+0.025 to +0.041 proxy).
+- **Shortcuts.** All REDTEAM shortcuts are now impossible, score the run as
+  failed, or lose.
+
 ## Remaining
 
 - Higher milestones would require implementing more of the paper's broad
@@ -130,5 +155,12 @@
   fine-tuning, and frozen KNN over slide embeddings.
 - Scale substitution: the paper reports many MIL architectures, 21 pretraining
   tasks, 19 target tasks, and frozen KNN evaluations. The current reproduction
-  implements one architecture, one source task, a fine-tuning target task, a
-  separate frozen-feature target task, and an attention-reset ablation.
+  implements:
+  - one architecture (ABMIL, 64-d inputs instead of 1024-d UNI features);
+  - one 24-class synthetic source task;
+  - 8 hidden fine-tuning tasks, 32 hidden few-shot tasks and 8 hidden k-NN
+    probe tasks, plus public dev tasks;
+  - an attention-reset ablation.
+- The paper's evaluation uses 5 seeds and bootstrap. The gym scores one
+  submission on large hidden test sets, with seed noise measured separately
+  (see `HARDENING.md`).

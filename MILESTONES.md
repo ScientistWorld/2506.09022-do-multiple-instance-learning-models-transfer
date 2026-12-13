@@ -4,6 +4,22 @@
 
 ## Progress Log
 
+### [2026-12-13 04:45] - secondary_claims
+- Hardening iteration (see `HARDENING.md`). Rebuilt evaluation:
+  - The hidden test now generates its own secret-seeded test bags.
+  - It scores submitted TorchScript modules on CPU, with labels never published.
+  - The k-NN probes are run by the evaluator.
+  - Baseline rows are frozen, budgets are enforced, and any failure scores the run as failed.
+- Restored the paper's ABMIL settings and training recipe. Added the paper's
+  few-shot (K = 4) experiment.
+- Reference on the hidden test (seed 13):
+  - fine-tuning AUROC 0.849 vs 0.709 random init (reset attention 0.768);
+  - frozen k-NN 0.836 vs 0.533;
+  - few-shot 0.565 vs 0.510.
+- All three paper directions are reproduced well above seed noise. The
+  milestone stays `secondary_claims`: one architecture, one synthetic
+  source task, not the paper's full real-WSI matrix.
+
 ### [2026-06-03 03:59] - secondary_claims
 - Final verifier confirmed the claimed milestone is justified and no critical
   gym-readiness issues remain.

@@ -1,87 +1,182 @@
 # Overview
 
-This paper asks whether supervised MIL aggregators for pathology slides
-transfer across tasks. Its central finding is that initializing a target MIL
-model from a supervised pretrained source model improves downstream
-fine-tuning and frozen slide-embedding transfer over random initialization,
-even across different target tasks.
+This paper (Shao et al., ICML 2025) asks whether supervised MIL aggregators
+for pathology slides transfer across tasks. Its central finding: initialising
+a target MIL model from one pretrained on a supervised (pancancer) source
+task beats random initialisation, even across organs and task types. It
+reports this for end-to-end fine-tuning, for frozen slide embeddings
+evaluated with k-NN, and most strongly in few-shot settings. The learned
+aggregation (attention) is key to the gain.
 
-This workspace reproduces the core fine-tuning claim with a compact ABMIL
-benchmark: supervised source pretraining, target fine-tuning, a
-random-initialized baseline, an attention-reset ablation, and a separate
-frozen-feature KNN transfer setting.
+This workspace reproduces those claims on a synthetic slide-bag benchmark.
+The setup:
+
+- a 24-class source task;
+- 14 fine-tuning target tasks, 44 few-shot target tasks and 12 probe tasks;
+- an ABMIL reference trained with the paper's recipe;
+- fixed `random_init`, `reset_attention` and `knn_random_features`
+  comparison rows.
+
+The hidden test scores held-out slides of 8 fine-tuning tasks and 32 few-shot
+tasks, plus 8 unpublished probe tasks. All of them are generated inside the
+evaluator.
 
 ---
 
 # Problem Definition
 
-Whole-slide pathology models receive a slide as a bag of patch-level feature
-vectors and must predict one slide-level label. Patch labels are unavailable,
-and only a small number of labeled target slides may be available.
+Whole-slide pathology models see a slide as a bag of patch-level feature
+vectors and must predict one slide-level label. Patch labels are never
+available, and the diagnostic patches are a small, variable fraction of each
+bag. Clinical target tasks usually have very few labelled slides.
 
-The benchmark asks whether a slide-level bag classifier can transfer from a
-supervised source bag-classification task to a separate target task. A valid
-solution consumes fixed bags of patch embeddings, produces slide-level
-predictions for the target test split, and exposes slide embeddings for frozen
-feature evaluation.
+The question this benchmark asks: given a large labelled **source** task and
+many small labelled **target** tasks, how well can slide-level models be made
+to perform on the targets, and how general are the slide representations
+learned without target labels?
 
-The provided compact benchmark uses deterministic synthetic patch-feature bags
-with sparse diagnostic instances. It preserves the computational interface of
-the paper's pre-extracted WSI features while avoiding proprietary or very large
-pathology resources.
+## Data (`data/synthetic_mil_v2/`, loader `data/mil_data.py`)
+
+The benchmark is a compact synthetic stand-in for pre-extracted pathology
+patch features: every slide is a bag of 24-48 patch vectors of dimension 64,
+stored as float16. It is committed to the repository (about 27 MB).
+
+- **Source task** (`source.npz`): 24-class slide classification over six
+  organs, 40 labelled training and 10 validation slides per class.
+- **Fine-tuning target tasks** (`finetune.npz`, 14 tasks): binary or 3-class
+  slide tasks with 40 labelled training and 16 validation slides per class.
+  Some come from organs that occur in the source task, some from organs that
+  do not; some ask for a subtype, some for a subtle biomarker-like property.
+- **Few-shot target tasks** (`fewshot.npz`, 44 tasks): binary tasks of the
+  same kinds with only 4 labelled training slides per class and no
+  validation slides.
+- **Probe tasks** (`probes.npz`): binary tasks used to judge slide
+  embeddings without any training on them.
+
+Each task in `manifest.json` is marked `scored_by`:
+
+- `train_eval` tasks also ship labelled dev slides (and the public probes
+  ship labelled neighbour and query slides); `scripts/evaluate_train.sh`
+  scores them.
+- `hidden_test` tasks ship only their training (and validation) slides. The
+  hidden test scores them on held-out slides drawn from the same task, and
+  scores frozen embeddings on 8 further probe tasks whose slides and labels
+  are not public.
+
+A solution therefore has to produce, for every task in the manifest, a model
+that maps a bag of patch vectors to class logits, plus one slide-embedding
+model. `briefing/evaluation.md` gives the submission format.
 
 ---
 
 # Paper Method
 
-The paper evaluates supervised transfer for computational pathology multiple
-instance learning (MIL). A whole-slide image is first represented as a bag of
-pre-extracted patch embeddings. A trainable MIL aggregator maps the bag to a
-slide embedding and slide-level logits.
+The paper evaluates supervised transfer for computational-pathology multiple
+instance learning (MIL). A whole-slide image is a bag of pre-extracted patch
+embeddings. A trainable MIL aggregator maps the bag to a slide embedding and
+slide-level logits.
 
-The reproduced method implements the ABMIL path used in the paper:
+The reference implementation (`method/abmil.py`, `method/train_transfer.py`)
+is the paper's ABMIL path:
 
-1. Apply a patch-level feed-forward embedding layer to every instance in a bag.
-2. Compute gated attention scores over instances.
-3. Softmax-normalize the attention scores across the bag.
-4. Pool a slide embedding as the attention-weighted sum of instance embeddings.
-5. Predict slide labels with a linear classifier.
-6. Pretrain the MIL model on a supervised source task using cross-entropy.
-7. Transfer the pretrained patch-embedding and attention-pooling weights to a
-   target-task model with a new target classifier head.
-8. Fine-tune all target model weights, and separately evaluate frozen slide
-   embeddings with k-nearest neighbors.
+1. Dropout 0.1 on the input patch features, then a patch-level linear layer
+   (64 -> 512) with ReLU and dropout 0.25.
+2. Gated attention (attention dim 384, MIL-Lab default) gives one score per
+   patch. The scores are softmax-normalised over the bag.
+3. The slide embedding is the attention-weighted sum of patch embeddings. A
+   linear head predicts the slide label (~0.43M parameters for 64-d input).
+4. Supervised pretraining on the 24-class source task (the "pancancer"
+   analogue).
+5. Transfer: copy the pretrained patch layer and attention into a fresh
+   target model with a new head, then fine-tune all weights on each target
+   task.
+6. Few-shot: the same transfer on tasks with 4 labelled slides per class.
+7. Frozen transfer: the pretrained model's slide embedding, scored with
+   k-NN (k = 20).
 
-Training follows the paper's practical setup at reduced scale: AdamW,
-learning rate `1e-4`, cosine learning-rate decay, weight decay `1e-5`, dropout,
-batch size 1, class-weighted sampling, validation early stopping, and fixed
-train/validation/test splits.
+Training follows the paper (Section 3.2 / B.2):
+
+- AdamW, learning rate 1e-4, weight decay 1e-5, cosine decay, batch size 1;
+- cross-entropy with class-weighted random sampling;
+- at most 20 epochs with early stopping on validation loss (patience 5,
+  minimum 10 epochs);
+- tasks without a validation set (few-shot) train for 10 epochs.
+
+Comparison rows:
+
+- `random_init`: the same architecture and recipe from random weights.
+- `reset_attention`: transfer, then re-initialise the attention layers
+  (paper Table 5).
+- `knn_random_features`: embeddings of a randomly initialised model.
+
+Every trained model is exported as a TorchScript module in the submission
+format of `briefing/evaluation.md`.
 
 ---
 
 # Evaluation Protocol
 
-Evaluation reads prediction artifacts written by a submitted system and does
-not import solution code. Each prediction artifact contains target-test labels,
-target-test logits, and metadata including the experiment and submission name.
+Evaluation runs submitted models; it never imports or reruns solution code.
 
-Metrics:
+## Submission format
 
-- `auroc`: area under the ROC curve for the binary target task.
-- `balanced_accuracy`: balanced target-test classification accuracy.
-- `param_count_M`: trainable parameter count in millions; lower is better when
-  predictive metrics are otherwise comparable.
-- `attention_entropy`: compatibility name for normalized average bag-selection
-  entropy; lower values indicate more selective use of instances in a bag.
+A submission is a directory `outputs/<name>/` holding TorchScript modules
+(`torch.jit.save` of a traced or scripted module):
 
-The primary experiment compares target-task prediction quality across
-submission variants under the same data split, resource accounting, and output
-format. It also includes a controlled variant intended to test whether the
-transferred bag-level information is actually used.
+| file | input | output |
+|---|---|---|
+| `finetune/<task>.pt` for every task in `finetune.npz` | one bag, float32 tensor `[N, 64]` | class logits `[C]` |
+| `fewshot/<task>.pt` for every task in `fewshot.npz` | one bag, float32 tensor `[N, 64]` | class logits `[C]` |
+| `embedder.pt` | one bag, float32 tensor `[N, 64]` | slide embedding `[E]`, `1 <= E <= 4096` |
 
-The secondary experiment scores fixed slide-level embeddings using only target
-training embeddings for calibration. Evaluation uses written artifacts rather
-than rerunning the submitted system.
+The evaluators run on CPU, one bag at a time. The ranked submission is
+`outputs/supervised_pretrained/` (written by `scripts/method.sh`). Any other
+directory in `outputs/` is scored too, under its own name, so variants can be
+compared side by side. Directories whose names start with `_` are ignored.
+
+## Scoring
+
+`scripts/evaluate_train.sh` writes `scoring/scores_train.json` from the public
+`train_eval` tasks. The hidden test writes `scoring/scores_test.json` with the
+same code path on held-out data. Both take no arguments and score every
+submission on disk. Every number is computed by the evaluator from the
+modules' outputs and the evaluator's own labels.
+
+| experiment | what is scored | metrics |
+|---|---|---|
+| `finetune_transfer` | each fine-tuning task's module on held-out slides of that task | mean AUROC (macro one-vs-rest for 3 classes), mean balanced accuracy, worst-task AUROC |
+| `frozen_knn_transfer` | `embedder.pt` on probe tasks whose labels the submission never sees; the evaluator fits its own k-NN (k = 20, distance-weighted, Euclidean) on 125 embedded slides per class and scores the queries | mean AUROC, mean balanced accuracy, worst-probe AUROC |
+| `fewshot_transfer` | each few-shot task's module on held-out slides of that task | mean AUROC, mean balanced accuracy |
+
+Balanced accuracy uses the argmax of the logits. The hidden test uses:
+
+- 8 fine-tuning tasks with 300 held-out slides per class (200 for the
+  3-class task);
+- 8 probe tasks with 125 queries per class;
+- 32 few-shot tasks with 200 held-out slides per class.
+
+## Fixed rows
+
+The comparison rows `random_init` (same architecture without transfer),
+`reset_attention` (a fixed ablation row from the reference study) and
+`knn_random_features` (embeddings from a randomly initialised model) are
+frozen inside the evaluators. A submission cannot change them. Directories in
+`outputs/` with those names are ignored.
+
+## Failure rule and model budget
+
+Every module may store at most 1.0M tensor elements (parameters plus
+buffers) and its archive may be at most 4.5 MB. The submission fails if any
+module:
+
+- is missing or cannot be loaded,
+- exceeds either budget,
+- raises an error, or returns the wrong number of values, values of varying
+  size, or non-finite values.
+
+A failed submission gets the worst value (0.0) in every metric of every
+experiment. The row `supervised_pretrained` is always written, worst-valued
+if that directory is absent.
 
 ---
 

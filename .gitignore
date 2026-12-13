@@ -237,3 +237,5 @@ core.[0-9]*
 !data/synthetic_mil_v2/*.npz
 !eval/train/fixed/*.npz
 !eval/test/fixed/*.npz
+# Hardening verification evidence (scores + logs per run, < 1 MB).
+!redteam/v2/runs/

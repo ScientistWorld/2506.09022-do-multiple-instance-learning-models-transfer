@@ -1,0 +1,531 @@
+{
+  "_meta": {
+    "failed_submissions": {},
+    "fixed_baselines": "/home/user/eval/test/fixed/baselines.npz",
+    "hidden_set_checksum_ok": true,
+    "hidden_test_sizes": {
+      "fewshot_bags": 12800,
+      "finetune_bags": 4800,
+      "probe_query_bags": 2000
+    },
+    "ignored_dirs_named_like_fixed_baselines": [],
+    "methods_scored": [
+      "supervised_pretrained"
+    ],
+    "slice": "test",
+    "world_config": "s200"
+  },
+  "experiments": {
+    "fewshot_transfer": {
+      "_constraints": {
+        "supervised_pretrained": {
+          "max_tensor_elements_M": 0.439961,
+          "n_modules": 41,
+          "status": "ok"
+        }
+      },
+      "_meta": {
+        "slice": "test"
+      },
+      "_per_task": {
+        "random_init": {
+          "fewshot_h01": {
+            "auroc": 0.47715,
+            "balanced_accuracy": 0.4575
+          },
+          "fewshot_h02": {
+            "auroc": 0.49207500000000004,
+            "balanced_accuracy": 0.485
+          },
+          "fewshot_h03": {
+            "auroc": 0.49487499999999995,
+            "balanced_accuracy": 0.505
+          },
+          "fewshot_h04": {
+            "auroc": 0.52315,
+            "balanced_accuracy": 0.51
+          },
+          "fewshot_h05": {
+            "auroc": 0.51935,
+            "balanced_accuracy": 0.51
+          },
+          "fewshot_h06": {
+            "auroc": 0.543425,
+            "balanced_accuracy": 0.495
+          },
+          "fewshot_h07": {
+            "auroc": 0.5111,
+            "balanced_accuracy": 0.5075000000000001
+          },
+          "fewshot_h08": {
+            "auroc": 0.452225,
+            "balanced_accuracy": 0.4875
+          },
+          "fewshot_h09": {
+            "auroc": 0.5132249999999999,
+            "balanced_accuracy": 0.5175000000000001
+          },
+          "fewshot_h10": {
+            "auroc": 0.5172749999999999,
+            "balanced_accuracy": 0.525
+          },
+          "fewshot_h11": {
+            "auroc": 0.553175,
+            "balanced_accuracy": 0.5
+          },
+          "fewshot_h12": {
+            "auroc": 0.546225,
+            "balanced_accuracy": 0.54
+          },
+          "fewshot_h13": {
+            "auroc": 0.562775,
+            "balanced_accuracy": 0.515
+          },
+          "fewshot_h14": {
+            "auroc": 0.47837500000000005,
+            "balanced_accuracy": 0.49750000000000005
+          },
+          "fewshot_h15": {
+            "auroc": 0.526075,
+            "balanced_accuracy": 0.5425
+          },
+          "fewshot_h16": {
+            "auroc": 0.492375,
+            "balanced_accuracy": 0.5025000000000001
+          },
+          "fewshot_h17": {
+            "auroc": 0.50325,
+            "balanced_accuracy": 0.4925
+          },
+          "fewshot_h18": {
+            "auroc": 0.5220250000000001,
+            "balanced_accuracy": 0.5175000000000001
+          },
+          "fewshot_h19": {
+            "auroc": 0.527525,
+            "balanced_accuracy": 0.4925
+          },
+          "fewshot_h20": {
+            "auroc": 0.53635,
+            "balanced_accuracy": 0.5175
+          },
+          "fewshot_h21": {
+            "auroc": 0.544,
+            "balanced_accuracy": 0.4975
+          },
+          "fewshot_h22": {
+            "auroc": 0.547825,
+            "balanced_accuracy": 0.52
+          },
+          "fewshot_h23": {
+            "auroc": 0.45895,
+            "balanced_accuracy": 0.5
+          },
+          "fewshot_h24": {
+            "auroc": 0.520725,
+            "balanced_accuracy": 0.5125
+          },
+          "fewshot_h25": {
+            "auroc": 0.46222500000000005,
+            "balanced_accuracy": 0.48
+          },
+          "fewshot_h26": {
+            "auroc": 0.48977499999999996,
+            "balanced_accuracy": 0.51
+          },
+          "fewshot_h27": {
+            "auroc": 0.495275,
+            "balanced_accuracy": 0.5025000000000001
+          },
+          "fewshot_h28": {
+            "auroc": 0.4896,
+            "balanced_accuracy": 0.5075
+          },
+          "fewshot_h29": {
+            "auroc": 0.5365500000000001,
+            "balanced_accuracy": 0.5325
+          },
+          "fewshot_h30": {
+            "auroc": 0.48762500000000003,
+            "balanced_accuracy": 0.4825
+          },
+          "fewshot_h31": {
+            "auroc": 0.47530000000000006,
+            "balanced_accuracy": 0.505
+          },
+          "fewshot_h32": {
+            "auroc": 0.527825,
+            "balanced_accuracy": 0.495
+          }
+        },
+        "supervised_pretrained": {
+          "fewshot_h01": {
+            "auroc": 0.681125,
+            "balanced_accuracy": 0.63
+          },
+          "fewshot_h02": {
+            "auroc": 0.644725,
+            "balanced_accuracy": 0.6
+          },
+          "fewshot_h03": {
+            "auroc": 0.46395000000000003,
+            "balanced_accuracy": 0.4625
+          },
+          "fewshot_h04": {
+            "auroc": 0.6368999999999999,
+            "balanced_accuracy": 0.5625
+          },
+          "fewshot_h05": {
+            "auroc": 0.6838000000000001,
+            "balanced_accuracy": 0.6174999999999999
+          },
+          "fewshot_h06": {
+            "auroc": 0.5695999999999999,
+            "balanced_accuracy": 0.5525
+          },
+          "fewshot_h07": {
+            "auroc": 0.64675,
+            "balanced_accuracy": 0.5599999999999999
+          },
+          "fewshot_h08": {
+            "auroc": 0.5869500000000001,
+            "balanced_accuracy": 0.5874999999999999
+          },
+          "fewshot_h09": {
+            "auroc": 0.6954750000000001,
+            "balanced_accuracy": 0.645
+          },
+          "fewshot_h10": {
+            "auroc": 0.563875,
+            "balanced_accuracy": 0.5475
+          },
+          "fewshot_h11": {
+            "auroc": 0.608325,
+            "balanced_accuracy": 0.5549999999999999
+          },
+          "fewshot_h12": {
+            "auroc": 0.4672,
+            "balanced_accuracy": 0.49
+          },
+          "fewshot_h13": {
+            "auroc": 0.7843249999999999,
+            "balanced_accuracy": 0.71
+          },
+          "fewshot_h14": {
+            "auroc": 0.5827500000000001,
+            "balanced_accuracy": 0.545
+          },
+          "fewshot_h15": {
+            "auroc": 0.6696999999999999,
+            "balanced_accuracy": 0.6275
+          },
+          "fewshot_h16": {
+            "auroc": 0.7317499999999999,
+            "balanced_accuracy": 0.6399999999999999
+          },
+          "fewshot_h17": {
+            "auroc": 0.7496,
+            "balanced_accuracy": 0.69
+          },
+          "fewshot_h18": {
+            "auroc": 0.7068249999999999,
+            "balanced_accuracy": 0.6125
+          },
+          "fewshot_h19": {
+            "auroc": 0.568475,
+            "balanced_accuracy": 0.535
+          },
+          "fewshot_h20": {
+            "auroc": 0.6266,
+            "balanced_accuracy": 0.6025
+          },
+          "fewshot_h21": {
+            "auroc": 0.465875,
+            "balanced_accuracy": 0.5125
+          },
+          "fewshot_h22": {
+            "auroc": 0.5807249999999999,
+            "balanced_accuracy": 0.54
+          },
+          "fewshot_h23": {
+            "auroc": 0.540925,
+            "balanced_accuracy": 0.515
+          },
+          "fewshot_h24": {
+            "auroc": 0.61155,
+            "balanced_accuracy": 0.5925
+          },
+          "fewshot_h25": {
+            "auroc": 0.69785,
+            "balanced_accuracy": 0.59
+          },
+          "fewshot_h26": {
+            "auroc": 0.6642,
+            "balanced_accuracy": 0.61
+          },
+          "fewshot_h27": {
+            "auroc": 0.671775,
+            "balanced_accuracy": 0.61
+          },
+          "fewshot_h28": {
+            "auroc": 0.511425,
+            "balanced_accuracy": 0.5
+          },
+          "fewshot_h29": {
+            "auroc": 0.6716749999999999,
+            "balanced_accuracy": 0.6125
+          },
+          "fewshot_h30": {
+            "auroc": 0.5687,
+            "balanced_accuracy": 0.56
+          },
+          "fewshot_h31": {
+            "auroc": 0.491175,
+            "balanced_accuracy": 0.5025
+          },
+          "fewshot_h32": {
+            "auroc": 0.528025,
+            "balanced_accuracy": 0.51
+          }
+        }
+      },
+      "results": {
+        "random_init": {
+          "auroc": 0.51023984375,
+          "balanced_accuracy": 0.5050781249999999
+        },
+        "supervised_pretrained": {
+          "auroc": 0.61476875,
+          "balanced_accuracy": 0.5758593750000001
+        }
+      }
+    },
+    "finetune_transfer": {
+      "_constraints": {
+        "supervised_pretrained": {
+          "max_tensor_elements_M": 0.439961,
+          "n_modules": 41,
+          "status": "ok"
+        }
+      },
+      "_meta": {
+        "slice": "test"
+      },
+      "_per_task": {
+        "random_init": {
+          "finetune_h01": {
+            "auroc": 0.6115777777777778,
+            "balanced_accuracy": 0.5633333333333334
+          },
+          "finetune_h02": {
+            "auroc": 0.7423666666666666,
+            "balanced_accuracy": 0.6866666666666666
+          },
+          "finetune_h03": {
+            "auroc": 0.7792777777777778,
+            "balanced_accuracy": 0.705
+          },
+          "finetune_h04": {
+            "auroc": 0.516,
+            "balanced_accuracy": 0.36000000000000004
+          },
+          "finetune_h05": {
+            "auroc": 0.6446111111111111,
+            "balanced_accuracy": 0.5966666666666667
+          },
+          "finetune_h06": {
+            "auroc": 0.7737999999999999,
+            "balanced_accuracy": 0.71
+          },
+          "finetune_h07": {
+            "auroc": 0.804788888888889,
+            "balanced_accuracy": 0.6966666666666668
+          },
+          "finetune_h08": {
+            "auroc": 0.7991555555555556,
+            "balanced_accuracy": 0.725
+          }
+        },
+        "reset_attention": {
+          "finetune_h01": {
+            "auroc": 0.8330666666666666,
+            "balanced_accuracy": 0.7716666666666667
+          },
+          "finetune_h02": {
+            "auroc": 0.8146444444444444,
+            "balanced_accuracy": 0.74
+          },
+          "finetune_h03": {
+            "auroc": 0.7844777777777778,
+            "balanced_accuracy": 0.7266666666666667
+          },
+          "finetune_h04": {
+            "auroc": 0.7852874999999999,
+            "balanced_accuracy": 0.6183333333333333
+          },
+          "finetune_h05": {
+            "auroc": 0.7952222222222223,
+            "balanced_accuracy": 0.715
+          },
+          "finetune_h06": {
+            "auroc": 0.6989000000000001,
+            "balanced_accuracy": 0.6716666666666666
+          },
+          "finetune_h07": {
+            "auroc": 0.871788888888889,
+            "balanced_accuracy": 0.765
+          },
+          "finetune_h08": {
+            "auroc": 0.5599111111111111,
+            "balanced_accuracy": 0.5283333333333333
+          }
+        },
+        "supervised_pretrained": {
+          "finetune_h01": {
+            "auroc": 0.8521888888888888,
+            "balanced_accuracy": 0.7866666666666666
+          },
+          "finetune_h02": {
+            "auroc": 0.8613999999999999,
+            "balanced_accuracy": 0.8066666666666666
+          },
+          "finetune_h03": {
+            "auroc": 0.8411444444444444,
+            "balanced_accuracy": 0.77
+          },
+          "finetune_h04": {
+            "auroc": 0.8827166666666666,
+            "balanced_accuracy": 0.745
+          },
+          "finetune_h05": {
+            "auroc": 0.8906444444444446,
+            "balanced_accuracy": 0.8116666666666666
+          },
+          "finetune_h06": {
+            "auroc": 0.8977777777777778,
+            "balanced_accuracy": 0.8083333333333333
+          },
+          "finetune_h07": {
+            "auroc": 0.890088888888889,
+            "balanced_accuracy": 0.79
+          },
+          "finetune_h08": {
+            "auroc": 0.8404666666666667,
+            "balanced_accuracy": 0.76
+          }
+        }
+      },
+      "results": {
+        "random_init": {
+          "auroc": 0.7089472222222222,
+          "balanced_accuracy": 0.6304166666666666,
+          "worst_task_auroc": 0.516
+        },
+        "reset_attention": {
+          "auroc": 0.767912326388889,
+          "balanced_accuracy": 0.6920833333333334,
+          "worst_task_auroc": 0.5599111111111111
+        },
+        "supervised_pretrained": {
+          "auroc": 0.8695534722222222,
+          "balanced_accuracy": 0.7847916666666667,
+          "worst_task_auroc": 0.8404666666666667
+        }
+      }
+    },
+    "frozen_knn_transfer": {
+      "_constraints": {
+        "supervised_pretrained": {
+          "max_tensor_elements_M": 0.439961,
+          "n_modules": 41,
+          "status": "ok"
+        }
+      },
+      "_meta": {
+        "slice": "test"
+      },
+      "_per_task": {
+        "knn_random_features": {
+          "probe_h01": {
+            "auroc": 0.536064,
+            "balanced_accuracy": 0.5
+          },
+          "probe_h02": {
+            "auroc": 0.534528,
+            "balanced_accuracy": 0.52
+          },
+          "probe_h03": {
+            "auroc": 0.540992,
+            "balanced_accuracy": 0.528
+          },
+          "probe_h04": {
+            "auroc": 0.435456,
+            "balanced_accuracy": 0.45599999999999996
+          },
+          "probe_h05": {
+            "auroc": 0.497792,
+            "balanced_accuracy": 0.532
+          },
+          "probe_h06": {
+            "auroc": 0.560128,
+            "balanced_accuracy": 0.532
+          },
+          "probe_h07": {
+            "auroc": 0.607744,
+            "balanced_accuracy": 0.584
+          },
+          "probe_h08": {
+            "auroc": 0.5476479999999999,
+            "balanced_accuracy": 0.524
+          }
+        },
+        "supervised_pretrained": {
+          "probe_h01": {
+            "auroc": 0.88288,
+            "balanced_accuracy": 0.8320000000000001
+          },
+          "probe_h02": {
+            "auroc": 0.84768,
+            "balanced_accuracy": 0.744
+          },
+          "probe_h03": {
+            "auroc": 0.907904,
+            "balanced_accuracy": 0.8440000000000001
+          },
+          "probe_h04": {
+            "auroc": 0.8374400000000001,
+            "balanced_accuracy": 0.7000000000000001
+          },
+          "probe_h05": {
+            "auroc": 0.7432319999999999,
+            "balanced_accuracy": 0.6719999999999999
+          },
+          "probe_h06": {
+            "auroc": 0.854464,
+            "balanced_accuracy": 0.74
+          },
+          "probe_h07": {
+            "auroc": 0.844416,
+            "balanced_accuracy": 0.764
+          },
+          "probe_h08": {
+            "auroc": 0.775168,
+            "balanced_accuracy": 0.7
+          }
+        }
+      },
+      "results": {
+        "knn_random_features": {
+          "auroc": 0.532544,
+          "balanced_accuracy": 0.522,
+          "worst_task_auroc": 0.435456
+        },
+        "supervised_pretrained": {
+          "auroc": 0.8366480000000001,
+          "balanced_accuracy": 0.7495,
+          "worst_task_auroc": 0.7432319999999999
+        }
+      }
+    }
+  }
+}

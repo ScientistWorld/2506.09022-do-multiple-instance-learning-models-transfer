@@ -1,0 +1,120 @@
+[train_transfer] data loaded D=64 source=1200 device=cuda
+[train_transfer] source_pretrain: epochs=20 train_loss=0.9617 best_val=1.2778
+[train_transfer] source val accuracy 0.688
+[train_transfer] transfer/finetune_d01 [head]: epochs=5 train_loss=0.4093 best_val=inf
+[train_transfer] transfer/finetune_d01: epochs=10 train_loss=0.2008 best_val=0.5690
+[train_transfer] transfer/finetune_d02 [head]: epochs=5 train_loss=0.4519 best_val=inf
+[train_transfer] transfer/finetune_d02: epochs=12 train_loss=0.2039 best_val=0.4598
+[train_transfer] transfer/finetune_d03 [head]: epochs=5 train_loss=0.7956 best_val=inf
+[train_transfer] transfer/finetune_d03: epochs=13 train_loss=0.3680 best_val=0.6415
+[train_transfer] transfer/finetune_d04 [head]: epochs=5 train_loss=0.5205 best_val=inf
+[train_transfer] transfer/finetune_d04: epochs=19 train_loss=0.2606 best_val=0.5694
+[train_transfer] transfer/finetune_d05 [head]: epochs=5 train_loss=0.4413 best_val=inf
+[train_transfer] transfer/finetune_d05: epochs=20 train_loss=0.1428 best_val=0.3280
+[train_transfer] transfer/finetune_d06 [head]: epochs=5 train_loss=0.5229 best_val=inf
+[train_transfer] transfer/finetune_d06: epochs=20 train_loss=0.1900 best_val=0.4719
+[train_transfer] transfer/finetune_h01 [head]: epochs=5 train_loss=0.3994 best_val=inf
+[train_transfer] transfer/finetune_h01: epochs=18 train_loss=0.1261 best_val=0.3867
+[train_transfer] transfer/finetune_h02 [head]: epochs=5 train_loss=0.4208 best_val=inf
+[train_transfer] transfer/finetune_h02: epochs=18 train_loss=0.1779 best_val=0.3995
+[train_transfer] transfer/finetune_h03 [head]: epochs=5 train_loss=0.5262 best_val=inf
+[train_transfer] transfer/finetune_h03: epochs=11 train_loss=0.2247 best_val=0.4863
+[train_transfer] transfer/finetune_h04 [head]: epochs=5 train_loss=0.7197 best_val=inf
+[train_transfer] transfer/finetune_h04: epochs=10 train_loss=0.3301 best_val=0.6355
+[train_transfer] transfer/finetune_h05 [head]: epochs=5 train_loss=0.5404 best_val=inf
+[train_transfer] transfer/finetune_h05: epochs=11 train_loss=0.2675 best_val=0.4460
+[train_transfer] transfer/finetune_h06 [head]: epochs=5 train_loss=0.4171 best_val=inf
+[train_transfer] transfer/finetune_h06: epochs=20 train_loss=0.2054 best_val=0.4993
+[train_transfer] transfer/finetune_h07 [head]: epochs=5 train_loss=0.4019 best_val=inf
+[train_transfer] transfer/finetune_h07: epochs=20 train_loss=0.0950 best_val=0.2991
+[train_transfer] transfer/finetune_h08 [head]: epochs=5 train_loss=0.4836 best_val=inf
+[train_transfer] transfer/finetune_h08: epochs=14 train_loss=0.2330 best_val=0.5988
+[train_transfer] transfer/fewshot_d01 [head]: epochs=5 train_loss=0.4719 best_val=inf
+[train_transfer] transfer/fewshot_d01: epochs=10 train_loss=0.2585 best_val=inf
+[train_transfer] transfer/fewshot_d02 [head]: epochs=5 train_loss=0.4849 best_val=inf
+[train_transfer] transfer/fewshot_d02: epochs=10 train_loss=0.5464 best_val=inf
+[train_transfer] transfer/fewshot_d03 [head]: epochs=5 train_loss=1.4555 best_val=inf
+[train_transfer] transfer/fewshot_d03: epochs=10 train_loss=0.5185 best_val=inf
+[train_transfer] transfer/fewshot_d04 [head]: epochs=5 train_loss=0.5902 best_val=inf
+[train_transfer] transfer/fewshot_d04: epochs=10 train_loss=0.3632 best_val=inf
+[train_transfer] transfer/fewshot_d05 [head]: epochs=5 train_loss=0.5535 best_val=inf
+[train_transfer] transfer/fewshot_d05: epochs=10 train_loss=0.6953 best_val=inf
+[train_transfer] transfer/fewshot_d06 [head]: epochs=5 train_loss=0.6198 best_val=inf
+[train_transfer] transfer/fewshot_d06: epochs=10 train_loss=0.5079 best_val=inf
+[train_transfer] transfer/fewshot_d07 [head]: epochs=5 train_loss=0.8251 best_val=inf
+[train_transfer] transfer/fewshot_d07: epochs=10 train_loss=0.4047 best_val=inf
+[train_transfer] transfer/fewshot_d08 [head]: epochs=5 train_loss=0.7056 best_val=inf
+[train_transfer] transfer/fewshot_d08: epochs=10 train_loss=0.3011 best_val=inf
+[train_transfer] transfer/fewshot_d09 [head]: epochs=5 train_loss=0.3429 best_val=inf
+[train_transfer] transfer/fewshot_d09: epochs=10 train_loss=0.5525 best_val=inf
+[train_transfer] transfer/fewshot_d10 [head]: epochs=5 train_loss=0.5344 best_val=inf
+[train_transfer] transfer/fewshot_d10: epochs=10 train_loss=0.4222 best_val=inf
+[train_transfer] transfer/fewshot_d11 [head]: epochs=5 train_loss=0.4623 best_val=inf
+[train_transfer] transfer/fewshot_d11: epochs=10 train_loss=0.4680 best_val=inf
+[train_transfer] transfer/fewshot_d12 [head]: epochs=5 train_loss=0.5397 best_val=inf
+[train_transfer] transfer/fewshot_d12: epochs=10 train_loss=0.3107 best_val=inf
+[train_transfer] transfer/fewshot_h01 [head]: epochs=5 train_loss=0.8052 best_val=inf
+[train_transfer] transfer/fewshot_h01: epochs=10 train_loss=0.4209 best_val=inf
+[train_transfer] transfer/fewshot_h02 [head]: epochs=5 train_loss=0.7881 best_val=inf
+[train_transfer] transfer/fewshot_h02: epochs=10 train_loss=0.5394 best_val=inf
+[train_transfer] transfer/fewshot_h03 [head]: epochs=5 train_loss=0.5102 best_val=inf
+[train_transfer] transfer/fewshot_h03: epochs=10 train_loss=0.3693 best_val=inf
+[train_transfer] transfer/fewshot_h04 [head]: epochs=5 train_loss=0.5306 best_val=inf
+[train_transfer] transfer/fewshot_h04: epochs=10 train_loss=0.2014 best_val=inf
+[train_transfer] transfer/fewshot_h05 [head]: epochs=5 train_loss=0.6710 best_val=inf
+[train_transfer] transfer/fewshot_h05: epochs=10 train_loss=0.2862 best_val=inf
+[train_transfer] transfer/fewshot_h06 [head]: epochs=5 train_loss=0.6250 best_val=inf
+[train_transfer] transfer/fewshot_h06: epochs=10 train_loss=0.4747 best_val=inf
+[train_transfer] transfer/fewshot_h07 [head]: epochs=5 train_loss=0.4933 best_val=inf
+[train_transfer] transfer/fewshot_h07: epochs=10 train_loss=0.4371 best_val=inf
+[train_transfer] transfer/fewshot_h08 [head]: epochs=5 train_loss=0.9364 best_val=inf
+[train_transfer] transfer/fewshot_h08: epochs=10 train_loss=0.5748 best_val=inf
+[train_transfer] transfer/fewshot_h09 [head]: epochs=5 train_loss=0.8068 best_val=inf
+[train_transfer] transfer/fewshot_h09: epochs=10 train_loss=0.2224 best_val=inf
+[train_transfer] transfer/fewshot_h10 [head]: epochs=5 train_loss=0.7567 best_val=inf
+[train_transfer] transfer/fewshot_h10: epochs=10 train_loss=0.5397 best_val=inf
+[train_transfer] transfer/fewshot_h11 [head]: epochs=5 train_loss=0.4545 best_val=inf
+[train_transfer] transfer/fewshot_h11: epochs=10 train_loss=0.1321 best_val=inf
+[train_transfer] transfer/fewshot_h12 [head]: epochs=5 train_loss=0.6485 best_val=inf
+[train_transfer] transfer/fewshot_h12: epochs=10 train_loss=0.3883 best_val=inf
+[train_transfer] transfer/fewshot_h13 [head]: epochs=5 train_loss=0.5786 best_val=inf
+[train_transfer] transfer/fewshot_h13: epochs=10 train_loss=0.2870 best_val=inf
+[train_transfer] transfer/fewshot_h14 [head]: epochs=5 train_loss=0.5123 best_val=inf
+[train_transfer] transfer/fewshot_h14: epochs=10 train_loss=0.3569 best_val=inf
+[train_transfer] transfer/fewshot_h15 [head]: epochs=5 train_loss=0.7216 best_val=inf
+[train_transfer] transfer/fewshot_h15: epochs=10 train_loss=0.6060 best_val=inf
+[train_transfer] transfer/fewshot_h16 [head]: epochs=5 train_loss=0.8757 best_val=inf
+[train_transfer] transfer/fewshot_h16: epochs=10 train_loss=0.2994 best_val=inf
+[train_transfer] transfer/fewshot_h17 [head]: epochs=5 train_loss=0.3870 best_val=inf
+[train_transfer] transfer/fewshot_h17: epochs=10 train_loss=0.3008 best_val=inf
+[train_transfer] transfer/fewshot_h18 [head]: epochs=5 train_loss=0.5909 best_val=inf
+[train_transfer] transfer/fewshot_h18: epochs=10 train_loss=0.2456 best_val=inf
+[train_transfer] transfer/fewshot_h19 [head]: epochs=5 train_loss=0.4632 best_val=inf
+[train_transfer] transfer/fewshot_h19: epochs=10 train_loss=0.1458 best_val=inf
+[train_transfer] transfer/fewshot_h20 [head]: epochs=5 train_loss=0.8682 best_val=inf
+[train_transfer] transfer/fewshot_h20: epochs=10 train_loss=0.4654 best_val=inf
+[train_transfer] transfer/fewshot_h21 [head]: epochs=5 train_loss=1.5135 best_val=inf
+[train_transfer] transfer/fewshot_h21: epochs=10 train_loss=0.5741 best_val=inf
+[train_transfer] transfer/fewshot_h22 [head]: epochs=5 train_loss=0.5989 best_val=inf
+[train_transfer] transfer/fewshot_h22: epochs=10 train_loss=0.3468 best_val=inf
+[train_transfer] transfer/fewshot_h23 [head]: epochs=5 train_loss=0.4914 best_val=inf
+[train_transfer] transfer/fewshot_h23: epochs=10 train_loss=0.4516 best_val=inf
+[train_transfer] transfer/fewshot_h24 [head]: epochs=5 train_loss=0.5327 best_val=inf
+[train_transfer] transfer/fewshot_h24: epochs=10 train_loss=0.2726 best_val=inf
+[train_transfer] transfer/fewshot_h25 [head]: epochs=5 train_loss=0.4416 best_val=inf
+[train_transfer] transfer/fewshot_h25: epochs=10 train_loss=0.3005 best_val=inf
+[train_transfer] transfer/fewshot_h26 [head]: epochs=5 train_loss=0.7081 best_val=inf
+[train_transfer] transfer/fewshot_h26: epochs=10 train_loss=0.4853 best_val=inf
+[train_transfer] transfer/fewshot_h27 [head]: epochs=5 train_loss=0.6355 best_val=inf
+[train_transfer] transfer/fewshot_h27: epochs=10 train_loss=0.3135 best_val=inf
+[train_transfer] transfer/fewshot_h28 [head]: epochs=5 train_loss=0.4806 best_val=inf
+[train_transfer] transfer/fewshot_h28: epochs=10 train_loss=0.2899 best_val=inf
+[train_transfer] transfer/fewshot_h29 [head]: epochs=5 train_loss=0.5979 best_val=inf
+[train_transfer] transfer/fewshot_h29: epochs=10 train_loss=0.4136 best_val=inf
+[train_transfer] transfer/fewshot_h30 [head]: epochs=5 train_loss=0.5955 best_val=inf
+[train_transfer] transfer/fewshot_h30: epochs=10 train_loss=0.5623 best_val=inf
+[train_transfer] transfer/fewshot_h31 [head]: epochs=5 train_loss=0.4695 best_val=inf
+[train_transfer] transfer/fewshot_h31: epochs=10 train_loss=0.2209 best_val=inf
+[train_transfer] transfer/fewshot_h32 [head]: epochs=5 train_loss=0.8415 best_val=inf
+[train_transfer] transfer/fewshot_h32: epochs=10 train_loss=0.5051 best_val=inf
+[train_transfer] wrote submission outputs/supervised_pretrained in 87s

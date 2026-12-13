@@ -1,0 +1,42 @@
+[eval.test] supervised_pretrained: ok
+{
+  "fewshot_transfer": {
+    "random_init": {
+      "auroc": 0.51023984375,
+      "balanced_accuracy": 0.5050781249999999
+    },
+    "supervised_pretrained": {
+      "auroc": 0.56543125,
+      "balanced_accuracy": 0.537265625
+    }
+  },
+  "finetune_transfer": {
+    "random_init": {
+      "auroc": 0.7089472222222222,
+      "balanced_accuracy": 0.6304166666666666,
+      "worst_task_auroc": 0.516
+    },
+    "reset_attention": {
+      "auroc": 0.767912326388889,
+      "balanced_accuracy": 0.6920833333333334,
+      "worst_task_auroc": 0.5599111111111111
+    },
+    "supervised_pretrained": {
+      "auroc": 0.8485026041666668,
+      "balanced_accuracy": 0.7604166666666666,
+      "worst_task_auroc": 0.8207555555555556
+    }
+  },
+  "frozen_knn_transfer": {
+    "knn_random_features": {
+      "auroc": 0.532544,
+      "balanced_accuracy": 0.522,
+      "worst_task_auroc": 0.435456
+    },
+    "supervised_pretrained": {
+      "auroc": 0.83578,
+      "balanced_accuracy": 0.7525,
+      "worst_task_auroc": 0.776768
+    }
+  }
+}
