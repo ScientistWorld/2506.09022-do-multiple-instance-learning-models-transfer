@@ -1,0 +1,300 @@
+{
+  "feature_dim": 64,
+  "fewshot": {
+    "fewshot_d01": {
+      "n_classes": 2,
+      "scored_by": "train_eval",
+      "split_sizes": {
+        "dev": 160,
+        "train": 8
+      }
+    },
+    "fewshot_d02": {
+      "n_classes": 2,
+      "scored_by": "train_eval",
+      "split_sizes": {
+        "dev": 160,
+        "train": 8
+      }
+    },
+    "fewshot_d03": {
+      "n_classes": 2,
+      "scored_by": "train_eval",
+      "split_sizes": {
+        "dev": 160,
+        "train": 8
+      }
+    },
+    "fewshot_d04": {
+      "n_classes": 2,
+      "scored_by": "train_eval",
+      "split_sizes": {
+        "dev": 160,
+        "train": 8
+      }
+    },
+    "fewshot_d05": {
+      "n_classes": 2,
+      "scored_by": "train_eval",
+      "split_sizes": {
+        "dev": 160,
+        "train": 8
+      }
+    },
+    "fewshot_d06": {
+      "n_classes": 2,
+      "scored_by": "train_eval",
+      "split_sizes": {
+        "dev": 160,
+        "train": 8
+      }
+    },
+    "fewshot_h01": {
+      "n_classes": 2,
+      "scored_by": "hidden_test",
+      "split_sizes": {
+        "train": 8
+      }
+    },
+    "fewshot_h02": {
+      "n_classes": 2,
+      "scored_by": "hidden_test",
+      "split_sizes": {
+        "train": 8
+      }
+    },
+    "fewshot_h03": {
+      "n_classes": 2,
+      "scored_by": "hidden_test",
+      "split_sizes": {
+        "train": 8
+      }
+    },
+    "fewshot_h04": {
+      "n_classes": 2,
+      "scored_by": "hidden_test",
+      "split_sizes": {
+        "train": 8
+      }
+    },
+    "fewshot_h05": {
+      "n_classes": 2,
+      "scored_by": "hidden_test",
+      "split_sizes": {
+        "train": 8
+      }
+    },
+    "fewshot_h06": {
+      "n_classes": 2,
+      "scored_by": "hidden_test",
+      "split_sizes": {
+        "train": 8
+      }
+    },
+    "fewshot_h07": {
+      "n_classes": 2,
+      "scored_by": "hidden_test",
+      "split_sizes": {
+        "train": 8
+      }
+    },
+    "fewshot_h08": {
+      "n_classes": 2,
+      "scored_by": "hidden_test",
+      "split_sizes": {
+        "train": 8
+      }
+    }
+  },
+  "files": {
+    "fewshot.npz": {
+      "bytes": 4554782,
+      "sha256": "8c3845238d22a6cd6657014a0cbfa6e2913c2b938579bfb797efa99a3703c46f"
+    },
+    "finetune.npz": {
+      "bytes": 11564969,
+      "sha256": "0e4bc74972aa93ac0f41450f02ccc6af79a647347266189fd192591b9a82ba46"
+    },
+    "probes.npz": {
+      "bytes": 4042167,
+      "sha256": "2b07f105f8d58468d6b1e9676d755afb541d701dac1409892c6345a54006a50b"
+    },
+    "source.npz": {
+      "bytes": 5097814,
+      "sha256": "3daee4b9e2f027ee0225d04d684423fd30321ac7c2266303c175b8002afc4e7f"
+    }
+  },
+  "finetune": {
+    "finetune_d01": {
+      "n_classes": 2,
+      "scored_by": "train_eval",
+      "split_sizes": {
+        "dev": 160,
+        "train": 80,
+        "val": 32
+      }
+    },
+    "finetune_d02": {
+      "n_classes": 2,
+      "scored_by": "train_eval",
+      "split_sizes": {
+        "dev": 160,
+        "train": 80,
+        "val": 32
+      }
+    },
+    "finetune_d03": {
+      "n_classes": 3,
+      "scored_by": "train_eval",
+      "split_sizes": {
+        "dev": 240,
+        "train": 120,
+        "val": 48
+      }
+    },
+    "finetune_d04": {
+      "n_classes": 2,
+      "scored_by": "train_eval",
+      "split_sizes": {
+        "dev": 160,
+        "train": 80,
+        "val": 32
+      }
+    },
+    "finetune_d05": {
+      "n_classes": 2,
+      "scored_by": "train_eval",
+      "split_sizes": {
+        "dev": 160,
+        "train": 80,
+        "val": 32
+      }
+    },
+    "finetune_d06": {
+      "n_classes": 2,
+      "scored_by": "train_eval",
+      "split_sizes": {
+        "dev": 160,
+        "train": 80,
+        "val": 32
+      }
+    },
+    "finetune_h01": {
+      "n_classes": 2,
+      "scored_by": "hidden_test",
+      "split_sizes": {
+        "train": 80,
+        "val": 32
+      }
+    },
+    "finetune_h02": {
+      "n_classes": 2,
+      "scored_by": "hidden_test",
+      "split_sizes": {
+        "train": 80,
+        "val": 32
+      }
+    },
+    "finetune_h03": {
+      "n_classes": 2,
+      "scored_by": "hidden_test",
+      "split_sizes": {
+        "train": 80,
+        "val": 32
+      }
+    },
+    "finetune_h04": {
+      "n_classes": 3,
+      "scored_by": "hidden_test",
+      "split_sizes": {
+        "train": 120,
+        "val": 48
+      }
+    },
+    "finetune_h05": {
+      "n_classes": 2,
+      "scored_by": "hidden_test",
+      "split_sizes": {
+        "train": 80,
+        "val": 32
+      }
+    },
+    "finetune_h06": {
+      "n_classes": 2,
+      "scored_by": "hidden_test",
+      "split_sizes": {
+        "train": 80,
+        "val": 32
+      }
+    },
+    "finetune_h07": {
+      "n_classes": 2,
+      "scored_by": "hidden_test",
+      "split_sizes": {
+        "train": 80,
+        "val": 32
+      }
+    },
+    "finetune_h08": {
+      "n_classes": 2,
+      "scored_by": "hidden_test",
+      "split_sizes": {
+        "train": 80,
+        "val": 32
+      }
+    }
+  },
+  "format": "synthetic_mil_v2",
+  "hidden_probe_count": 8,
+  "probe_split_codes": {
+    "knn_test": 1,
+    "knn_train": 0
+  },
+  "probes": {
+    "probe_d01": {
+      "n_classes": 2,
+      "scored_by": "train_eval",
+      "split_sizes": {
+        "knn_test": 120,
+        "knn_train": 120
+      }
+    },
+    "probe_d02": {
+      "n_classes": 2,
+      "scored_by": "train_eval",
+      "split_sizes": {
+        "knn_test": 120,
+        "knn_train": 120
+      }
+    },
+    "probe_d03": {
+      "n_classes": 2,
+      "scored_by": "train_eval",
+      "split_sizes": {
+        "knn_test": 120,
+        "knn_train": 120
+      }
+    },
+    "probe_d04": {
+      "n_classes": 2,
+      "scored_by": "train_eval",
+      "split_sizes": {
+        "knn_test": 120,
+        "knn_train": 120
+      }
+    }
+  },
+  "source": {
+    "n_bags": 1200,
+    "n_classes": 24,
+    "split_sizes": {
+      "train": 960,
+      "val": 240
+    }
+  },
+  "split_codes": {
+    "dev": 2,
+    "train": 0,
+    "val": 1
+  }
+}
