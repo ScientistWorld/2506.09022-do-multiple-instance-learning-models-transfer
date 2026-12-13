@@ -35,6 +35,8 @@ def main() -> None:
     def patched_train(model, *a, **kw):
         if args.no_source_pretraining and kw.get("label") == "source_pretrain":
             print("[train_variant] skipping supervised source pretraining", flush=True)
+            device = kw["device"] if "device" in kw else a[7]
+            model.to(device)  # train_model normally moves the model; keep that side effect
             return {"best_val_loss": -1.0, "epochs_ran": 0, "last_train_loss": -1.0}
         if args.min_epochs is not None:
             kw["min_epochs"] = args.min_epochs

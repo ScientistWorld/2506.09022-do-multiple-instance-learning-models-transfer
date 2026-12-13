@@ -41,6 +41,10 @@ weaker_short_training
 weaker_no_source_pretraining
 better_paper_schedule
 better_long_training
+better_paper_schedule_seed21
+better_paper_schedule_seed42
+better_long_training_seed21
+better_long_training_seed42
 check_no_transfer_tuned
 variant_small_model
 shortcut_easier_dataset
