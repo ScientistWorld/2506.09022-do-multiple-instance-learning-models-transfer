@@ -1,0 +1,149 @@
+[train_variant] variant={'no_source_pretraining': False, 'min_epochs': 10, 'patience': 8, 'embed_dim': None, 'attn_dim': None} passthrough=['--data', '/home/user/data/downloads/synthetic_mil/synthetic_mil.npz', '--output-dir', '/home/user/outputs/synthetic_mil', '--epochs-source', '60', '--epochs-target', '40', '--seed', '42']
+[train_transfer] loaded data feature_dim=64 source_n=840 target_n=220 device=cuda
+[train_transfer] starting source supervised ABMIL pretraining
+[train_transfer] source_pretrain epoch 1/60 train_loss=2.4765 val_loss=2.4630 best_val=2.4630 stale=0
+[train_transfer] source_pretrain epoch 2/60 train_loss=2.2323 val_loss=1.9596 best_val=1.9596 stale=0
+[train_transfer] source_pretrain epoch 3/60 train_loss=1.5907 val_loss=1.5474 best_val=1.5474 stale=0
+[train_transfer] source_pretrain epoch 4/60 train_loss=1.2315 val_loss=1.3495 best_val=1.3495 stale=0
+[train_transfer] source_pretrain epoch 5/60 train_loss=1.0273 val_loss=1.2157 best_val=1.2157 stale=0
+[train_transfer] source_pretrain epoch 6/60 train_loss=0.8614 val_loss=1.1444 best_val=1.1444 stale=0
+[train_transfer] source_pretrain epoch 7/60 train_loss=0.7315 val_loss=1.0565 best_val=1.0565 stale=0
+[train_transfer] source_pretrain epoch 8/60 train_loss=0.6419 val_loss=0.9989 best_val=0.9989 stale=0
+[train_transfer] source_pretrain epoch 9/60 train_loss=0.5980 val_loss=0.9707 best_val=0.9707 stale=0
+[train_transfer] source_pretrain epoch 10/60 train_loss=0.5109 val_loss=0.9327 best_val=0.9327 stale=0
+[train_transfer] source_pretrain epoch 11/60 train_loss=0.4726 val_loss=0.8987 best_val=0.8987 stale=0
+[train_transfer] source_pretrain epoch 12/60 train_loss=0.4486 val_loss=0.8622 best_val=0.8622 stale=0
+[train_transfer] source_pretrain epoch 13/60 train_loss=0.3843 val_loss=0.8164 best_val=0.8164 stale=0
+[train_transfer] source_pretrain epoch 14/60 train_loss=0.3463 val_loss=0.8059 best_val=0.8059 stale=0
+[train_transfer] source_pretrain epoch 15/60 train_loss=0.3479 val_loss=0.8087 best_val=0.8059 stale=1
+[train_transfer] source_pretrain epoch 16/60 train_loss=0.2917 val_loss=0.8125 best_val=0.8059 stale=2
+[train_transfer] source_pretrain epoch 17/60 train_loss=0.2803 val_loss=0.7920 best_val=0.7920 stale=0
+[train_transfer] source_pretrain epoch 18/60 train_loss=0.2558 val_loss=0.7783 best_val=0.7783 stale=0
+[train_transfer] source_pretrain epoch 19/60 train_loss=0.2373 val_loss=0.8049 best_val=0.7783 stale=1
+[train_transfer] source_pretrain epoch 20/60 train_loss=0.2100 val_loss=0.7741 best_val=0.7741 stale=0
+[train_transfer] source_pretrain epoch 21/60 train_loss=0.2215 val_loss=0.7593 best_val=0.7593 stale=0
+[train_transfer] source_pretrain epoch 22/60 train_loss=0.1947 val_loss=0.7859 best_val=0.7593 stale=1
+[train_transfer] source_pretrain epoch 23/60 train_loss=0.1940 val_loss=0.7829 best_val=0.7593 stale=2
+[train_transfer] source_pretrain epoch 24/60 train_loss=0.2004 val_loss=0.7859 best_val=0.7593 stale=3
+[train_transfer] source_pretrain epoch 25/60 train_loss=0.1751 val_loss=0.7774 best_val=0.7593 stale=4
+[train_transfer] source_pretrain epoch 26/60 train_loss=0.1608 val_loss=0.7556 best_val=0.7556 stale=0
+[train_transfer] source_pretrain epoch 27/60 train_loss=0.1535 val_loss=0.7719 best_val=0.7556 stale=1
+[train_transfer] source_pretrain epoch 28/60 train_loss=0.1567 val_loss=0.7877 best_val=0.7556 stale=2
+[train_transfer] source_pretrain epoch 29/60 train_loss=0.1428 val_loss=0.7664 best_val=0.7556 stale=3
+[train_transfer] source_pretrain epoch 30/60 train_loss=0.1269 val_loss=0.7545 best_val=0.7545 stale=0
+[train_transfer] source_pretrain epoch 31/60 train_loss=0.1138 val_loss=0.7589 best_val=0.7545 stale=1
+[train_transfer] source_pretrain epoch 32/60 train_loss=0.1207 val_loss=0.7387 best_val=0.7387 stale=0
+[train_transfer] source_pretrain epoch 33/60 train_loss=0.0978 val_loss=0.7492 best_val=0.7387 stale=1
+[train_transfer] source_pretrain epoch 34/60 train_loss=0.1029 val_loss=0.7571 best_val=0.7387 stale=2
+[train_transfer] source_pretrain epoch 35/60 train_loss=0.1033 val_loss=0.7781 best_val=0.7387 stale=3
+[train_transfer] source_pretrain epoch 36/60 train_loss=0.0991 val_loss=0.7591 best_val=0.7387 stale=4
+[train_transfer] source_pretrain epoch 37/60 train_loss=0.1030 val_loss=0.7457 best_val=0.7387 stale=5
+[train_transfer] source_pretrain epoch 38/60 train_loss=0.0990 val_loss=0.7415 best_val=0.7387 stale=6
+[train_transfer] source_pretrain epoch 39/60 train_loss=0.0915 val_loss=0.7407 best_val=0.7387 stale=7
+[train_transfer] source_pretrain epoch 40/60 train_loss=0.0956 val_loss=0.7436 best_val=0.7387 stale=8
+[train_transfer] saved source checkpoint stats={'best_val_loss': 0.7387318984993423, 'epochs_ran': 40, 'last_train_loss': 0.09562458073977116}
+[train_transfer] starting target run random_init
+[train_transfer] random_init epoch 1/40 train_loss=0.6877 val_loss=0.6804 best_val=0.6804 stale=0
+[train_transfer] random_init epoch 2/40 train_loss=0.6733 val_loss=0.6760 best_val=0.6760 stale=0
+[train_transfer] random_init epoch 3/40 train_loss=0.6266 val_loss=0.6760 best_val=0.6760 stale=1
+[train_transfer] random_init epoch 4/40 train_loss=0.6293 val_loss=0.6699 best_val=0.6699 stale=0
+[train_transfer] random_init epoch 5/40 train_loss=0.6068 val_loss=0.6680 best_val=0.6680 stale=0
+[train_transfer] random_init epoch 6/40 train_loss=0.5672 val_loss=0.6664 best_val=0.6664 stale=0
+[train_transfer] random_init epoch 7/40 train_loss=0.5430 val_loss=0.6579 best_val=0.6579 stale=0
+[train_transfer] random_init epoch 8/40 train_loss=0.5319 val_loss=0.6561 best_val=0.6561 stale=0
+[train_transfer] random_init epoch 9/40 train_loss=0.4828 val_loss=0.6592 best_val=0.6561 stale=1
+[train_transfer] random_init epoch 10/40 train_loss=0.5047 val_loss=0.6501 best_val=0.6501 stale=0
+[train_transfer] random_init epoch 11/40 train_loss=0.4759 val_loss=0.6436 best_val=0.6436 stale=0
+[train_transfer] random_init epoch 12/40 train_loss=0.4322 val_loss=0.6409 best_val=0.6409 stale=0
+[train_transfer] random_init epoch 13/40 train_loss=0.4393 val_loss=0.6428 best_val=0.6409 stale=1
+[train_transfer] random_init epoch 14/40 train_loss=0.3899 val_loss=0.6533 best_val=0.6409 stale=2
+[train_transfer] random_init epoch 15/40 train_loss=0.3769 val_loss=0.6475 best_val=0.6409 stale=3
+[train_transfer] random_init epoch 16/40 train_loss=0.3067 val_loss=0.6370 best_val=0.6370 stale=0
+[train_transfer] random_init epoch 17/40 train_loss=0.2908 val_loss=0.6374 best_val=0.6370 stale=1
+[train_transfer] random_init epoch 18/40 train_loss=0.2553 val_loss=0.6406 best_val=0.6370 stale=2
+[train_transfer] random_init epoch 19/40 train_loss=0.2512 val_loss=0.6353 best_val=0.6353 stale=0
+[train_transfer] random_init epoch 20/40 train_loss=0.2178 val_loss=0.6333 best_val=0.6333 stale=0
+[train_transfer] random_init epoch 21/40 train_loss=0.2045 val_loss=0.6354 best_val=0.6333 stale=1
+[train_transfer] random_init epoch 22/40 train_loss=0.1864 val_loss=0.6367 best_val=0.6333 stale=2
+[train_transfer] random_init epoch 23/40 train_loss=0.1646 val_loss=0.6332 best_val=0.6332 stale=0
+[train_transfer] random_init epoch 24/40 train_loss=0.1405 val_loss=0.6382 best_val=0.6332 stale=1
+[train_transfer] random_init epoch 25/40 train_loss=0.1620 val_loss=0.6388 best_val=0.6332 stale=2
+[train_transfer] random_init epoch 26/40 train_loss=0.1465 val_loss=0.6427 best_val=0.6332 stale=3
+[train_transfer] random_init epoch 27/40 train_loss=0.1387 val_loss=0.6452 best_val=0.6332 stale=4
+[train_transfer] random_init epoch 28/40 train_loss=0.1137 val_loss=0.6452 best_val=0.6332 stale=5
+[train_transfer] random_init epoch 29/40 train_loss=0.1059 val_loss=0.6463 best_val=0.6332 stale=6
+[train_transfer] random_init epoch 30/40 train_loss=0.1035 val_loss=0.6478 best_val=0.6332 stale=7
+[train_transfer] random_init epoch 31/40 train_loss=0.0800 val_loss=0.6489 best_val=0.6332 stale=8
+[train_transfer] saved target run random_init stats={'best_val_loss': 0.6332185115665198, 'epochs_ran': 31, 'last_train_loss': 0.07997678115255742}
+[train_transfer] starting target run supervised_pretrained
+[train_transfer] supervised_pretrained epoch 1/40 train_loss=0.6689 val_loss=0.4680 best_val=0.4680 stale=0
+[train_transfer] supervised_pretrained epoch 2/40 train_loss=0.4646 val_loss=0.3440 best_val=0.3440 stale=0
+[train_transfer] supervised_pretrained epoch 3/40 train_loss=0.3158 val_loss=0.2745 best_val=0.2745 stale=0
+[train_transfer] supervised_pretrained epoch 4/40 train_loss=0.1837 val_loss=0.2227 best_val=0.2227 stale=0
+[train_transfer] supervised_pretrained epoch 5/40 train_loss=0.2245 val_loss=0.2040 best_val=0.2040 stale=0
+[train_transfer] supervised_pretrained epoch 6/40 train_loss=0.1763 val_loss=0.1860 best_val=0.1860 stale=0
+[train_transfer] supervised_pretrained epoch 7/40 train_loss=0.1237 val_loss=0.1892 best_val=0.1860 stale=1
+[train_transfer] supervised_pretrained epoch 8/40 train_loss=0.1184 val_loss=0.1736 best_val=0.1736 stale=0
+[train_transfer] supervised_pretrained epoch 9/40 train_loss=0.0865 val_loss=0.1617 best_val=0.1617 stale=0
+[train_transfer] supervised_pretrained epoch 10/40 train_loss=0.0745 val_loss=0.1526 best_val=0.1526 stale=0
+[train_transfer] supervised_pretrained epoch 11/40 train_loss=0.0594 val_loss=0.1446 best_val=0.1446 stale=0
+[train_transfer] supervised_pretrained epoch 12/40 train_loss=0.0469 val_loss=0.1436 best_val=0.1436 stale=0
+[train_transfer] supervised_pretrained epoch 13/40 train_loss=0.0976 val_loss=0.1608 best_val=0.1436 stale=1
+[train_transfer] supervised_pretrained epoch 14/40 train_loss=0.0545 val_loss=0.1509 best_val=0.1436 stale=2
+[train_transfer] supervised_pretrained epoch 15/40 train_loss=0.0426 val_loss=0.1353 best_val=0.1353 stale=0
+[train_transfer] supervised_pretrained epoch 16/40 train_loss=0.0373 val_loss=0.1271 best_val=0.1271 stale=0
+[train_transfer] supervised_pretrained epoch 17/40 train_loss=0.0311 val_loss=0.1223 best_val=0.1223 stale=0
+[train_transfer] supervised_pretrained epoch 18/40 train_loss=0.0248 val_loss=0.1221 best_val=0.1221 stale=0
+[train_transfer] supervised_pretrained epoch 19/40 train_loss=0.0270 val_loss=0.1183 best_val=0.1183 stale=0
+[train_transfer] supervised_pretrained epoch 20/40 train_loss=0.0241 val_loss=0.1201 best_val=0.1183 stale=1
+[train_transfer] supervised_pretrained epoch 21/40 train_loss=0.0333 val_loss=0.1248 best_val=0.1183 stale=2
+[train_transfer] supervised_pretrained epoch 22/40 train_loss=0.0283 val_loss=0.1301 best_val=0.1183 stale=3
+[train_transfer] supervised_pretrained epoch 23/40 train_loss=0.0158 val_loss=0.1320 best_val=0.1183 stale=4
+[train_transfer] supervised_pretrained epoch 24/40 train_loss=0.0159 val_loss=0.1308 best_val=0.1183 stale=5
+[train_transfer] supervised_pretrained epoch 25/40 train_loss=0.0184 val_loss=0.1299 best_val=0.1183 stale=6
+[train_transfer] supervised_pretrained epoch 26/40 train_loss=0.0195 val_loss=0.1275 best_val=0.1183 stale=7
+[train_transfer] supervised_pretrained epoch 27/40 train_loss=0.0276 val_loss=0.1257 best_val=0.1183 stale=8
+[train_transfer] saved target run supervised_pretrained stats={'best_val_loss': 0.11829379528608115, 'epochs_ran': 27, 'last_train_loss': 0.02761617675544888}
+[train_transfer] starting target run reset_attention
+[train_transfer] reset_attention epoch 1/40 train_loss=0.7589 val_loss=0.7275 best_val=0.7275 stale=0
+[train_transfer] reset_attention epoch 2/40 train_loss=0.6828 val_loss=0.7088 best_val=0.7088 stale=0
+[train_transfer] reset_attention epoch 3/40 train_loss=0.6517 val_loss=0.7057 best_val=0.7057 stale=0
+[train_transfer] reset_attention epoch 4/40 train_loss=0.6308 val_loss=0.7014 best_val=0.7014 stale=0
+[train_transfer] reset_attention epoch 5/40 train_loss=0.5792 val_loss=0.6953 best_val=0.6953 stale=0
+[train_transfer] reset_attention epoch 6/40 train_loss=0.5882 val_loss=0.6856 best_val=0.6856 stale=0
+[train_transfer] reset_attention epoch 7/40 train_loss=0.5124 val_loss=0.6550 best_val=0.6550 stale=0
+[train_transfer] reset_attention epoch 8/40 train_loss=0.4832 val_loss=0.6353 best_val=0.6353 stale=0
+[train_transfer] reset_attention epoch 9/40 train_loss=0.3635 val_loss=0.6274 best_val=0.6274 stale=0
+[train_transfer] reset_attention epoch 10/40 train_loss=0.4054 val_loss=0.5840 best_val=0.5840 stale=0
+[train_transfer] reset_attention epoch 11/40 train_loss=0.3357 val_loss=0.5588 best_val=0.5588 stale=0
+[train_transfer] reset_attention epoch 12/40 train_loss=0.2599 val_loss=0.5458 best_val=0.5458 stale=0
+[train_transfer] reset_attention epoch 13/40 train_loss=0.1948 val_loss=0.5293 best_val=0.5293 stale=0
+[train_transfer] reset_attention epoch 14/40 train_loss=0.2111 val_loss=0.5267 best_val=0.5267 stale=0
+[train_transfer] reset_attention epoch 15/40 train_loss=0.1811 val_loss=0.5287 best_val=0.5267 stale=1
+[train_transfer] reset_attention epoch 16/40 train_loss=0.1393 val_loss=0.5234 best_val=0.5234 stale=0
+[train_transfer] reset_attention epoch 17/40 train_loss=0.1129 val_loss=0.5143 best_val=0.5143 stale=0
+[train_transfer] reset_attention epoch 18/40 train_loss=0.1168 val_loss=0.5138 best_val=0.5138 stale=0
+[train_transfer] reset_attention epoch 19/40 train_loss=0.1137 val_loss=0.5176 best_val=0.5138 stale=1
+[train_transfer] reset_attention epoch 20/40 train_loss=0.1081 val_loss=0.5178 best_val=0.5138 stale=2
+[train_transfer] reset_attention epoch 21/40 train_loss=0.0971 val_loss=0.5148 best_val=0.5138 stale=3
+[train_transfer] reset_attention epoch 22/40 train_loss=0.0902 val_loss=0.5144 best_val=0.5138 stale=4
+[train_transfer] reset_attention epoch 23/40 train_loss=0.0658 val_loss=0.5145 best_val=0.5138 stale=5
+[train_transfer] reset_attention epoch 24/40 train_loss=0.0640 val_loss=0.5116 best_val=0.5116 stale=0
+[train_transfer] reset_attention epoch 25/40 train_loss=0.0747 val_loss=0.5139 best_val=0.5116 stale=1
+[train_transfer] reset_attention epoch 26/40 train_loss=0.0570 val_loss=0.5125 best_val=0.5116 stale=2
+[train_transfer] reset_attention epoch 27/40 train_loss=0.0609 val_loss=0.5114 best_val=0.5114 stale=0
+[train_transfer] reset_attention epoch 28/40 train_loss=0.0614 val_loss=0.5110 best_val=0.5110 stale=0
+[train_transfer] reset_attention epoch 29/40 train_loss=0.0641 val_loss=0.5114 best_val=0.5110 stale=1
+[train_transfer] reset_attention epoch 30/40 train_loss=0.0490 val_loss=0.5112 best_val=0.5110 stale=2
+[train_transfer] reset_attention epoch 31/40 train_loss=0.0504 val_loss=0.5119 best_val=0.5110 stale=3
+[train_transfer] reset_attention epoch 32/40 train_loss=0.0467 val_loss=0.5121 best_val=0.5110 stale=4
+[train_transfer] reset_attention epoch 33/40 train_loss=0.0557 val_loss=0.5128 best_val=0.5110 stale=5
+[train_transfer] reset_attention epoch 34/40 train_loss=0.0534 val_loss=0.5128 best_val=0.5110 stale=6
+[train_transfer] reset_attention epoch 35/40 train_loss=0.0647 val_loss=0.5132 best_val=0.5110 stale=7
+[train_transfer] reset_attention epoch 36/40 train_loss=0.0494 val_loss=0.5135 best_val=0.5110 stale=8
+[train_transfer] saved target run reset_attention stats={'best_val_loss': 0.510968915966805, 'epochs_ran': 36, 'last_train_loss': 0.04944823002733756}
+[train_transfer] extracting frozen features for knn_random_features
+[train_transfer] saved frozen KNN run knn_random_features
+[train_transfer] extracting frozen features for knn_supervised_pretrained
+[train_transfer] saved frozen KNN run knn_supervised_pretrained
+[redteam] better_long_training_seed42 hidden test rc=0

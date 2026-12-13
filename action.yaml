@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: secondary_claims
-notes: "Redteam audit: 3-seed reference reruns, weaker/better variants, simple baselines, and 13 shortcut runs, each scored by the hidden test (redteam/run_all.sh)"
+notes: "Redteam follow-up: rerun 2 fixed no-pretraining runs, seeds 21/42 for both better variants (resumable driver skips completed runs)"
