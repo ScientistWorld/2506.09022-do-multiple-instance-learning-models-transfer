@@ -2,14 +2,16 @@
 # Job script (runs in the gym container, workspace at /home/user, no internet).
 #
 # Hardening iteration, end to end:
-#   1. build the public benchmark data from the hidden world (gym maintenance)
-#   2. reproduce the reference: method + paper baselines, freeze the baseline
+#   1. world-difficulty calibration (redteam/v2/calibrate.sh) and automatic
+#      choice of the difficulty (redteam/v2/select_config.py), written into
+#      eval/test/world.py as ACTIVE_CONFIG
+#   2. build the public benchmark data from the hidden world (gym maintenance)
+#   3. reproduce the reference: method + paper baselines, freeze the baseline
 #      rows into eval/, score train and hidden test (scripts/reproduce.sh)
-#   3. verification suite: reference reruns, better / weaker variants, simple
+#   4. verification suite: reference reruns, better / weaker variants, simple
 #      checks and shortcuts through the hidden test (redteam/v2/run_checks.sh);
 #      it restores the reference and regenerates scoring/*.json from it alone
-#   4. validate.py
-#   5. world-difficulty calibration for the alternative configs
+#   5. validate.py
 # For a plain reproduction of the reference only, run scripts/reproduce.sh.
 
 set -uo pipefail
@@ -24,13 +26,14 @@ import sys, numpy, sklearn, torch
 print(f"[env] python {sys.version.split()[0]} numpy {numpy.__version__} sklearn {sklearn.__version__} torch {torch.__version__} cuda {torch.cuda.is_available()}", flush=True)
 PY
 
-if [ "${SKIP_BUILD:-0}" != 1 ]; then
-  python -m eval.test.build_public --out data/synthetic_mil_v2 || exit 1
+if [ "${SKIP_CALIB:-0}" != 1 ]; then
+  bash redteam/v2/calibrate.sh
+  CHOICE="$(python redteam/v2/select_config.py)" || { echo "[run] selection failed"; exit 1; }
+  sed -i "s/^ACTIVE_CONFIG = .*/ACTIVE_CONFIG = \"$CHOICE\"/" eval/test/world.py
+  grep -n "^ACTIVE_CONFIG" eval/test/world.py
 fi
+python -m eval.test.build_public --out data/synthetic_mil_v2 || exit 1
 bash scripts/reproduce.sh || { echo "[run] reproduce failed"; exit 1; }
 bash redteam/v2/run_checks.sh
 python validate.py
 python validate.py --post-design
-if [ "${SKIP_CALIB:-0}" != 1 ]; then
-  CONFIGS="${CALIB_CONFIGS:-s080 s125 s100_t18}" bash redteam/v2/calibrate.sh
-fi

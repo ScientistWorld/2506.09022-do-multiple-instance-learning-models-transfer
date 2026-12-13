@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: secondary_claims
-notes: "Hardening: build hidden-world public data, reproduce reference + frozen baselines, verification suite (seeds, better/weaker variants, checks, shortcuts) through the hidden test, validate, then calibrate 3 alternative world difficulties."
+notes: "Hardening job 2: calibrate 5 stronger world difficulties (first attempt s100 was at chance), auto-select, build public data, reproduce reference + frozen baselines, verification suite through the hidden test, validate."

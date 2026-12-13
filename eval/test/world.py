@@ -52,15 +52,18 @@ BASE_CONFIG = {
     "dir_alpha": 0.5,  # Dirichlet concentration of background mixtures
 }
 
-# Difficulty variants used once to calibrate the benchmark; ACTIVE_CONFIG is
-# the one the public data and the hidden test are built from.
+# Difficulty variants used once to calibrate the benchmark (redteam/v2/
+# calibrate.sh); ACTIVE_CONFIG is the one the public data and the hidden test
+# are built from. ("s100", the first attempt, left every task at chance.)
 CONFIGS = {
-    "s080": {"signal": 0.8},
     "s100": {"signal": 1.0},
-    "s125": {"signal": 1.25},
-    "s100_t18": {"signal": 1.0, "a_tum": 1.8},
+    "s150": {"signal": 1.5, "a_tum": 3.0},
+    "s200": {"signal": 2.0, "a_tum": 3.0},
+    "s250": {"signal": 2.5, "a_tum": 3.0},
+    "s300": {"signal": 3.0, "a_tum": 3.0},
+    "s200f": {"signal": 2.0, "a_tum": 3.0, "f_min": 0.06, "f_max": 0.16},
 }
-ACTIVE_CONFIG = "s100"
+ACTIVE_CONFIG = "s200"
 
 # ---------------------------------------------------------------------------
 # Task lists. "h" tasks are scored by the hidden test, "d" tasks by the
