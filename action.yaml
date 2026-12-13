@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 1
-test: false
+action: done
 milestone: secondary_claims
-notes: "Hardening job 3 (node died in job 2): world s200 (calibrated), few-shot enlarged to 32 hidden tasks for lower seed noise; build public data, reproduce reference + frozen baselines, full verification suite through the hidden test, validate."
+notes: "Hardening complete (HARDENING.md). Hidden test now generates its own secret-seeded test bags and scores submitted TorchScript modules (evaluator-side k-NN, frozen baseline rows, enforced budget, any failure = worst everywhere). Paper settings restored; few-shot K=4 added. Reference (hidden): FT 0.849 vs 0.709 random, KNN 0.836 vs 0.533, FS 0.565 vs 0.510; no metric at bound. LP-FT beats ref on every paired seed (+0.025..+0.041 proxy vs seed sd 0.007); weaker variants, meanpool LR, tuned scratch and constant far below; all REDTEAM shortcuts impossible, failed (-1.31) or losing. validate.py passes (both modes) in job ab97c5e9-1cd."
