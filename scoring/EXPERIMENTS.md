@@ -20,6 +20,6 @@ embedding separates each task's classes. The fixed
 ## fewshot_transfer (weight 0.2)
 How far does source knowledge go when a target task has only four labelled
 slides per class and no validation data? The score is held-out
-discrimination averaged over eight hidden few-shot tasks. This is the regime
+discrimination averaged over 32 hidden few-shot tasks. This is the regime
 where models trained without source knowledge are weakest, and where the
 reference study leaves the most room.

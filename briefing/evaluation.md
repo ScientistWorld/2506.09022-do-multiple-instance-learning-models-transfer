@@ -32,9 +32,12 @@ modules' outputs and the evaluator's own labels.
 | `frozen_knn_transfer` | `embedder.pt` on probe tasks whose labels the submission never sees; the evaluator fits its own k-NN (k = 20, distance-weighted, Euclidean) on 125 embedded slides per class and scores the queries | mean AUROC, mean balanced accuracy, worst-probe AUROC |
 | `fewshot_transfer` | each few-shot task's module on held-out slides of that task | mean AUROC, mean balanced accuracy |
 
-Balanced accuracy uses the argmax of the logits. The hidden test uses 8 tasks
-per experiment, with 300 held-out slides per class (200 for the 3-class
-task) and 125 probe queries per class.
+Balanced accuracy uses the argmax of the logits. The hidden test uses:
+
+- 8 fine-tuning tasks with 300 held-out slides per class (200 for the
+  3-class task);
+- 8 probe tasks with 125 queries per class;
+- 32 few-shot tasks with 200 held-out slides per class.
 
 ## Fixed rows
 

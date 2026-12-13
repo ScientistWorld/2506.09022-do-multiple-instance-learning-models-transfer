@@ -12,10 +12,11 @@ This workspace reproduces those claims on a synthetic slide-bag benchmark.
 The setup:
 
 - a 24-class source task;
-- 14 fine-tuning target tasks, 14 few-shot target tasks and 12 probe tasks;
+- 14 fine-tuning target tasks, 44 few-shot target tasks and 12 probe tasks;
 - an ABMIL reference trained with the paper's recipe;
 - fixed `random_init`, `reset_attention` and `knn_random_features`
   comparison rows.
 
-The hidden test scores 8 unseen tasks per experiment on held-out slides that
-are generated inside the evaluator.
+The hidden test scores held-out slides of 8 fine-tuning tasks and 32 few-shot
+tasks, plus 8 unpublished probe tasks. All of them are generated inside the
+evaluator.

@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: secondary_claims
-notes: "Hardening job 2: calibrate 5 stronger world difficulties (first attempt s100 was at chance), auto-select, build public data, reproduce reference + frozen baselines, verification suite through the hidden test, validate."
+notes: "Hardening job 3 (node died in job 2): world s200 (calibrated), few-shot enlarged to 32 hidden tasks for lower seed noise; build public data, reproduce reference + frozen baselines, full verification suite through the hidden test, validate."

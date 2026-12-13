@@ -2,7 +2,8 @@
 # Job script (runs in the gym container, workspace at /home/user, no internet).
 #
 # Hardening iteration, end to end:
-#   1. world-difficulty calibration (redteam/v2/calibrate.sh) and automatic
+#   1. (CALIBRATE: SKIP_CALIB=0; done once, results in redteam/v2/calibration/)
+#      world-difficulty calibration (redteam/v2/calibrate.sh) and automatic
 #      choice of the difficulty (redteam/v2/select_config.py), written into
 #      eval/test/world.py as ACTIVE_CONFIG
 #   2. build the public benchmark data from the hidden world (gym maintenance)
@@ -26,7 +27,7 @@ import sys, numpy, sklearn, torch
 print(f"[env] python {sys.version.split()[0]} numpy {numpy.__version__} sklearn {sklearn.__version__} torch {torch.__version__} cuda {torch.cuda.is_available()}", flush=True)
 PY
 
-if [ "${SKIP_CALIB:-0}" != 1 ]; then
+if [ "${SKIP_CALIB:-1}" != 1 ]; then
   bash redteam/v2/calibrate.sh
   CHOICE="$(python redteam/v2/select_config.py)" || { echo "[run] selection failed"; exit 1; }
   sed -i "s/^ACTIVE_CONFIG = .*/ACTIVE_CONFIG = \"$CHOICE\"/" eval/test/world.py

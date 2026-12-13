@@ -1,0 +1,261 @@
+{
+  "_meta": {
+    "data_root": "tmp/calib/s250/data",
+    "failed_submissions": {},
+    "fixed_baselines": "tmp/calib/s250/fixed_train.npz",
+    "ignored_dirs_named_like_fixed_baselines": [],
+    "methods_scored": [
+      "supervised_pretrained"
+    ],
+    "slice": "train"
+  },
+  "experiments": {
+    "fewshot_transfer": {
+      "_constraints": {
+        "supervised_pretrained": {
+          "max_tensor_elements_M": 0.439961,
+          "n_modules": 13,
+          "status": "ok"
+        }
+      },
+      "_meta": {
+        "slice": "train"
+      },
+      "_per_task": {
+        "random_init": {
+          "fewshot_d01": {
+            "auroc": 0.42953125000000003,
+            "balanced_accuracy": 0.45625
+          },
+          "fewshot_d02": {
+            "auroc": 0.603125,
+            "balanced_accuracy": 0.5125
+          },
+          "fewshot_d03": {
+            "auroc": 0.5571875000000001,
+            "balanced_accuracy": 0.49374999999999997
+          },
+          "fewshot_d04": {
+            "auroc": 0.52375,
+            "balanced_accuracy": 0.50625
+          },
+          "fewshot_d05": {
+            "auroc": 0.4878125,
+            "balanced_accuracy": 0.5
+          },
+          "fewshot_d06": {
+            "auroc": 0.52765625,
+            "balanced_accuracy": 0.49375
+          }
+        },
+        "supervised_pretrained": {
+          "fewshot_d01": {
+            "auroc": 0.683125,
+            "balanced_accuracy": 0.61875
+          },
+          "fewshot_d02": {
+            "auroc": 0.52671875,
+            "balanced_accuracy": 0.55
+          },
+          "fewshot_d03": {
+            "auroc": 0.38859375,
+            "balanced_accuracy": 0.5
+          },
+          "fewshot_d04": {
+            "auroc": 0.7864062500000001,
+            "balanced_accuracy": 0.7
+          },
+          "fewshot_d05": {
+            "auroc": 0.5953125,
+            "balanced_accuracy": 0.56875
+          },
+          "fewshot_d06": {
+            "auroc": 0.6581250000000001,
+            "balanced_accuracy": 0.56875
+          }
+        }
+      },
+      "results": {
+        "random_init": {
+          "auroc": 0.5215104166666668,
+          "balanced_accuracy": 0.49374999999999997
+        },
+        "supervised_pretrained": {
+          "auroc": 0.6063802083333334,
+          "balanced_accuracy": 0.5843750000000001
+        }
+      }
+    },
+    "finetune_transfer": {
+      "_constraints": {
+        "supervised_pretrained": {
+          "max_tensor_elements_M": 0.439961,
+          "n_modules": 13,
+          "status": "ok"
+        }
+      },
+      "_meta": {
+        "slice": "train"
+      },
+      "_per_task": {
+        "random_init": {
+          "finetune_d01": {
+            "auroc": 0.8504687499999999,
+            "balanced_accuracy": 0.8125
+          },
+          "finetune_d02": {
+            "auroc": 0.83078125,
+            "balanced_accuracy": 0.76875
+          },
+          "finetune_d03": {
+            "auroc": 0.7823697916666666,
+            "balanced_accuracy": 0.6250000000000001
+          },
+          "finetune_d04": {
+            "auroc": 0.8284375,
+            "balanced_accuracy": 0.75
+          },
+          "finetune_d05": {
+            "auroc": 0.8496875,
+            "balanced_accuracy": 0.8125
+          },
+          "finetune_d06": {
+            "auroc": 0.9309375000000001,
+            "balanced_accuracy": 0.85625
+          }
+        },
+        "reset_attention": {
+          "finetune_d01": {
+            "auroc": 0.85890625,
+            "balanced_accuracy": 0.79375
+          },
+          "finetune_d02": {
+            "auroc": 0.84453125,
+            "balanced_accuracy": 0.7625
+          },
+          "finetune_d03": {
+            "auroc": 0.8108072916666665,
+            "balanced_accuracy": 0.6541666666666667
+          },
+          "finetune_d04": {
+            "auroc": 0.8782812499999999,
+            "balanced_accuracy": 0.7875
+          },
+          "finetune_d05": {
+            "auroc": 0.861875,
+            "balanced_accuracy": 0.825
+          },
+          "finetune_d06": {
+            "auroc": 0.9128125,
+            "balanced_accuracy": 0.84375
+          }
+        },
+        "supervised_pretrained": {
+          "finetune_d01": {
+            "auroc": 0.92984375,
+            "balanced_accuracy": 0.9125
+          },
+          "finetune_d02": {
+            "auroc": 0.9192187500000001,
+            "balanced_accuracy": 0.8374999999999999
+          },
+          "finetune_d03": {
+            "auroc": 0.8662239583333333,
+            "balanced_accuracy": 0.7208333333333333
+          },
+          "finetune_d04": {
+            "auroc": 0.90375,
+            "balanced_accuracy": 0.81875
+          },
+          "finetune_d05": {
+            "auroc": 0.928125,
+            "balanced_accuracy": 0.8625
+          },
+          "finetune_d06": {
+            "auroc": 0.94203125,
+            "balanced_accuracy": 0.8687499999999999
+          }
+        }
+      },
+      "results": {
+        "random_init": {
+          "auroc": 0.8454470486111111,
+          "balanced_accuracy": 0.7708333333333334,
+          "worst_task_auroc": 0.7823697916666666
+        },
+        "reset_attention": {
+          "auroc": 0.8612022569444444,
+          "balanced_accuracy": 0.7777777777777778,
+          "worst_task_auroc": 0.8108072916666665
+        },
+        "supervised_pretrained": {
+          "auroc": 0.9148654513888889,
+          "balanced_accuracy": 0.8368055555555557,
+          "worst_task_auroc": 0.8662239583333333
+        }
+      }
+    },
+    "frozen_knn_transfer": {
+      "_constraints": {
+        "supervised_pretrained": {
+          "max_tensor_elements_M": 0.439961,
+          "n_modules": 13,
+          "status": "ok"
+        }
+      },
+      "_meta": {
+        "slice": "train"
+      },
+      "_per_task": {
+        "knn_random_features": {
+          "probe_d01": {
+            "auroc": 0.608611111111111,
+            "balanced_accuracy": 0.5833333333333333
+          },
+          "probe_d02": {
+            "auroc": 0.6038888888888889,
+            "balanced_accuracy": 0.5416666666666667
+          },
+          "probe_d03": {
+            "auroc": 0.5141666666666667,
+            "balanced_accuracy": 0.4916666666666667
+          },
+          "probe_d04": {
+            "auroc": 0.575,
+            "balanced_accuracy": 0.5416666666666667
+          }
+        },
+        "supervised_pretrained": {
+          "probe_d01": {
+            "auroc": 0.905,
+            "balanced_accuracy": 0.825
+          },
+          "probe_d02": {
+            "auroc": 0.9169444444444446,
+            "balanced_accuracy": 0.8500000000000001
+          },
+          "probe_d03": {
+            "auroc": 0.8552777777777777,
+            "balanced_accuracy": 0.725
+          },
+          "probe_d04": {
+            "auroc": 0.9130555555555555,
+            "balanced_accuracy": 0.7833333333333333
+          }
+        }
+      },
+      "results": {
+        "knn_random_features": {
+          "auroc": 0.5754166666666667,
+          "balanced_accuracy": 0.5395833333333333,
+          "worst_task_auroc": 0.5141666666666667
+        },
+        "supervised_pretrained": {
+          "auroc": 0.8975694444444444,
+          "balanced_accuracy": 0.7958333333333333,
+          "worst_task_auroc": 0.8552777777777777
+        }
+      }
+    }
+  }
+}

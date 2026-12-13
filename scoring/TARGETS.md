@@ -22,7 +22,7 @@ public tasks by `scripts/evaluate_train.sh`. Run the reference with
   `knn_random_features` row.
 
 ## Secondary: fewshot_transfer
-- **Metric**: `auroc`, the mean held-out AUROC over 8 hidden tasks with 4
+- **Metric**: `auroc`, the mean held-out AUROC over 32 hidden tasks with 4
   labelled slides per class (coefficient 1.0).
 - **Additional metric**: `balanced_accuracy` (0.5).
 - **Claim checked**: the gain over `random_init` is largest when target data

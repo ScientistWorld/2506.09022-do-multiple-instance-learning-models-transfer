@@ -1,5 +1,5 @@
 {
-  "_note": "Paper values are copied from Shao et al. (ICML 2025): finetune_transfer from the ABMIL averages used by the original reproduction (random init 74.7 vs PC-108 76.1) and Table 5 (reset attention: 73.1 - 5.0); frozen_knn_transfer from the PC-108 KNN improvement over random weights (Figure 2 / Section 4.1); fewshot_transfer read off Figure 3 (ABMIL, K = 4, approximate). The gym is a scaled synthetic substitute (64-d patch features, 24-class source task, 8 hidden-scored tasks per experiment), so its absolute values are on its own scale; the paper values document the direction of each claim (pretrained > random init; reset attention < full transfer).",
+  "_note": "Paper values are copied from Shao et al. (ICML 2025): finetune_transfer from the ABMIL averages used by the original reproduction (random init 74.7 vs PC-108 76.1) and Table 5 (reset attention: 73.1 - 5.0); frozen_knn_transfer from the PC-108 KNN improvement over random weights (Figure 2 / Section 4.1); fewshot_transfer read off Figure 3 (ABMIL, K = 4, approximate). The gym is a scaled synthetic substitute (64-d patch features, 24-class source task; 8 hidden fine-tuning tasks, 8 hidden probe tasks, 32 hidden few-shot tasks), so its absolute values are on its own scale; the paper values document the direction of each claim (pretrained > random init; reset attention < full transfer).",
   "experiments": {
     "finetune_transfer": {
       "description": "End-to-end fine-tuning on low-data target tasks (40 labelled training bags per class + 16 validation bags per class) after supervised source-task pretraining, versus the same architecture trained from random initialisation. Scored on 8 hidden target tasks (300 test bags per class, 200 for the 3-class task).",
@@ -75,7 +75,7 @@
       }
     },
     "fewshot_transfer": {
-      "description": "Few-shot target tasks with only K = 4 labelled bags per class and no validation set (the paper's few-shot protocol), versus random initialisation. Scored on 8 hidden few-shot tasks (300 test bags per class).",
+      "description": "Few-shot target tasks with only K = 4 labelled bags per class and no validation set (the paper's few-shot protocol), versus random initialisation. Scored on 32 hidden few-shot tasks (200 test bags per class).",
       "weight": 0.2,
       "primary_metric": "auroc",
       "metrics": {

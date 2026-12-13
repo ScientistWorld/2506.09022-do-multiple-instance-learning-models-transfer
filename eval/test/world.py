@@ -90,23 +90,56 @@ FINETUNE_DEV = [
     ("finetune_d05", "unseen_bio"),
     ("finetune_d06", "seen_bio"),
 ]
+# Few-shot tasks are cheap (8 labelled bags each), so the hidden test uses many
+# of them: with 8 tasks the reference's few-shot score varied by ~0.03 AUROC
+# across training seeds.
 FEWSHOT_HIDDEN = [
     ("fewshot_h01", "seen_sub"),
-    ("fewshot_h02", "seen_sub"),
-    ("fewshot_h03", "unseen_sub"),
-    ("fewshot_h04", "unseen_sub"),
-    ("fewshot_h05", "seen_bio"),
-    ("fewshot_h06", "seen_bio"),
-    ("fewshot_h07", "unseen_bio"),
+    ("fewshot_h02", "unseen_sub"),
+    ("fewshot_h03", "seen_bio"),
+    ("fewshot_h04", "unseen_bio"),
+    ("fewshot_h05", "seen_sub"),
+    ("fewshot_h06", "unseen_sub"),
+    ("fewshot_h07", "seen_bio"),
     ("fewshot_h08", "unseen_bio"),
+    ("fewshot_h09", "seen_sub"),
+    ("fewshot_h10", "unseen_sub"),
+    ("fewshot_h11", "seen_bio"),
+    ("fewshot_h12", "unseen_bio"),
+    ("fewshot_h13", "seen_sub"),
+    ("fewshot_h14", "unseen_sub"),
+    ("fewshot_h15", "seen_bio"),
+    ("fewshot_h16", "unseen_bio"),
+    ("fewshot_h17", "seen_sub"),
+    ("fewshot_h18", "unseen_sub"),
+    ("fewshot_h19", "seen_bio"),
+    ("fewshot_h20", "unseen_bio"),
+    ("fewshot_h21", "seen_sub"),
+    ("fewshot_h22", "unseen_sub"),
+    ("fewshot_h23", "seen_bio"),
+    ("fewshot_h24", "unseen_bio"),
+    ("fewshot_h25", "seen_sub"),
+    ("fewshot_h26", "unseen_sub"),
+    ("fewshot_h27", "seen_bio"),
+    ("fewshot_h28", "unseen_bio"),
+    ("fewshot_h29", "seen_sub"),
+    ("fewshot_h30", "unseen_sub"),
+    ("fewshot_h31", "seen_bio"),
+    ("fewshot_h32", "unseen_bio"),
 ]
 FEWSHOT_DEV = [
     ("fewshot_d01", "seen_sub"),
     ("fewshot_d02", "unseen_sub"),
     ("fewshot_d03", "seen_bio"),
     ("fewshot_d04", "unseen_bio"),
-    ("fewshot_d05", "unseen_sub"),
-    ("fewshot_d06", "seen_bio"),
+    ("fewshot_d05", "seen_sub"),
+    ("fewshot_d06", "unseen_sub"),
+    ("fewshot_d07", "seen_bio"),
+    ("fewshot_d08", "unseen_bio"),
+    ("fewshot_d09", "seen_sub"),
+    ("fewshot_d10", "unseen_sub"),
+    ("fewshot_d11", "seen_bio"),
+    ("fewshot_d12", "unseen_bio"),
 ]
 PROBE_HIDDEN = [
     ("probe_h01", "seen_sub"),
@@ -128,9 +161,10 @@ PROBE_DEV = [
 # bags per class
 SOURCE_PER_CLASS = {"train": 40, "val": 10}
 FINETUNE_PER_CLASS = {"train": 40, "val": 16, "dev": 80}
-FEWSHOT_PER_CLASS = {"train": 4, "dev": 80}
+FEWSHOT_PER_CLASS = {"train": 4, "dev": 50}
 PROBE_DEV_PER_CLASS = {"knn_train": 60, "knn_test": 60}
 HIDDEN_TEST_PER_CLASS = {2: 300, 3: 200}
+FEWSHOT_HIDDEN_PER_CLASS = 200
 PROBE_HIDDEN_PER_CLASS = {"knn_train": 125, "knn_test": 125}
 
 SPLIT_CODES = {"train": 0, "val": 1, "dev": 2, "knn_train": 0, "knn_test": 1, "test": 3}
@@ -281,7 +315,7 @@ def hidden_sets(config: str | None = None) -> dict:
     for group, tasks in (("finetune", FINETUNE_HIDDEN), ("fewshot", FEWSHOT_HIDDEN)):
         for name, kind in tasks:
             spec = world.task(name, kind)
-            per_class = HIDDEN_TEST_PER_CLASS[spec["n_classes"]]
+            per_class = FEWSHOT_HIDDEN_PER_CLASS if group == "fewshot" else HIDDEN_TEST_PER_CLASS[spec["n_classes"]]
             bags, labels = world.sample_split(spec, per_class, STREAM_HIDDEN, "test")
             out[group][name] = {"bags": _as_float32(bags), "labels": labels, "n_classes": spec["n_classes"]}
     for name, kind in PROBE_HIDDEN:

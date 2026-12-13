@@ -16,4 +16,6 @@
 
 set -e
 
-uv pip install --system numpy scikit-learn torch
+# Pinned to the versions the reference and the frozen baseline rows were
+# produced with (the hidden test regenerates its data with numpy).
+uv pip install --system numpy==2.4.6 scikit-learn==1.9.0 torch==2.12.0

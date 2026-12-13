@@ -22,7 +22,7 @@ stored as float16. It is committed to the repository (about 27 MB).
   slide tasks with 40 labelled training and 16 validation slides per class.
   Some come from organs that occur in the source task, some from organs that
   do not; some ask for a subtype, some for a subtle biomarker-like property.
-- **Few-shot target tasks** (`fewshot.npz`, 14 tasks): binary tasks of the
+- **Few-shot target tasks** (`fewshot.npz`, 44 tasks): binary tasks of the
   same kinds with only 4 labelled training slides per class and no
   validation slides.
 - **Probe tasks** (`probes.npz`): binary tasks used to judge slide
